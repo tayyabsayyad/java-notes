@@ -1,0 +1,726 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}  % Add to preamble if not already present
+\usepackage{longtable}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Tayyabali Sayyad}
+\lhead{25DBIT1VAC01}
+\cfoot{\thepage}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\title{
+    \vspace{10cm}
+    \Huge Module No 3 : Java - Advanced Concepts \\
+}
+
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\newpage
+
+\section{Module 3: Java - Advanced Concepts}
+\subsubsection*{Collections Framework}
+\begin{itemize}
+    \item Introduction to Collections: List, Set, Map interfaces. 
+    \item Implementations: ArrayList, LinkedList, HashSet, TreeSet, HashMap, TreeMap. 
+    \item Iterators. Generics.
+\end{itemize}
+
+\subsubsection*{Input/Output (I/O) Streams}
+\begin{itemize}
+    \item File Handling: File class
+    \item Byte Streams vs Character Streams 
+    \item FileInputStream, FileOutputStream 
+    \item FileReader, FileWriter 
+    \item Buffered Streams
+    \item Serialization and Deserialization
+\end{itemize}
+
+\subsubsection*{Multithreading}
+\begin{itemize}
+    \item Concepts of Threads, Processes
+    \item Creating Threads: Thread class, Runnable interface
+    \item Thread Lifecycle
+    \item Thread Synchronization
+\end{itemize}   
+
+\subsubsection*{JDBC (Java Database Connectivity) Basics}
+\begin{itemize}
+    \item Introduction to JDBC
+    \item JDBC Drivers: Types 1, 2, 3, and 4
+    \item Establishing Connections
+    \item Executing SQL Queries
+    \item ResultSet and its Methods
+\end{itemize}
+
+
+\newpage
+
+
+\section{Introduction to Collections: List, Set, and Map Interfaces}
+
+\subsection*{1. What are Collections in Java?}
+
+A \textbf{collection} is an object that groups multiple elements into a single unit. The java.util.Collections framework provides standard interfaces and classes to store, retrieve, and manipulate data efficiently.
+
+\begin{itemize}
+    \item Provides dynamic data structures beyond arrays (which are fixed-size).
+    \item Supports generic types for type safety.
+    \item Makes code reusable, maintainable, and high-performing.
+\end{itemize}
+
+The three most important interfaces are: \textbf{List}, \textbf{Set}, and \textbf{Map}.
+
+\subsection*{2. The List Interface}
+
+\begin{itemize}
+    \item An ordered collection (sequence) that allows duplicate elements.
+    \item Elements can be accessed by their integer index (position).
+    \item Common implementations: \texttt{ArrayList}, \texttt{LinkedList}, \texttt{Vector}.
+\end{itemize}
+
+\textbf{Example: Using ArrayList}
+\begin{verbatim}
+import java.util.*;
+public class ListExample {
+    public static void main(String[] args) {
+        List<String> fruits = new ArrayList<>();
+        fruits.add("Apple");
+        fruits.add("Banana");
+        fruits.add("Apple"); // duplicates allowed
+        System.out.println(fruits); // Output: [Apple, Banana, Apple]
+    }
+}
+\end{verbatim}
+
+\subsection*{3. The Set Interface}
+
+\begin{itemize}
+    \item A collection that does \textbf{not} allow duplicate elements.
+    \item Order is not guaranteed (except for specific implementations).
+    \item Common implementations: \texttt{HashSet}, \texttt{LinkedHashSet}, \texttt{TreeSet}.
+\end{itemize}
+
+\textbf{Example: Using HashSet}
+\begin{verbatim}
+import java.util.*;
+public class SetExample {
+    public static void main(String[] args) {
+        Set<Integer> nums = new HashSet<>();
+        nums.add(10);
+        nums.add(20);
+        nums.add(10); // ignored: duplicates not allowed
+        System.out.println(nums); // Output: [10, 20] order not guaranteed
+    }
+}
+\end{verbatim}
+
+\subsection*{4. The Map Interface}
+
+\begin{itemize}
+    \item Stores \textbf{key-value} pairs (like a dictionary).
+    \item Keys are unique; values can be duplicated.
+    \item Common implementations: \texttt{HashMap}, \texttt{LinkedHashMap}, \texttt{TreeMap}.
+\end{itemize}
+
+\textbf{Example: Using HashMap}
+\begin{verbatim}
+import java.util.*;
+public class MapExample {
+    public static void main(String[] args) {
+        Map<Integer, String> students = new HashMap<>();
+        students.put(101, "Alice");
+        students.put(102, "Bob");
+        students.put(101, "Charlie"); // value for key 101 is replaced
+        System.out.println(students); // Output: {101=Charlie, 102=Bob}
+    }
+}
+\end{verbatim}
+
+\subsection*{5. Summary Table}
+
+\begin{longtable}{|p{2.5cm}|p{3.5cm}|p{3.5cm}|p{3.5cm}|}
+\hline
+\textbf{Interface} & \textbf{Duplicate Elements} & \textbf{Key-Value Pairs} & \textbf{Preserves Order} \\
+\hline
+\texttt{List} & Yes & No & Yes (by index) \\
+\texttt{Set}  & No  & No & No (except some implementations) \\
+\texttt{Map}  & Keys: No, Values: Yes & Yes & No (except some implementations) \\
+\hline
+\end{longtable}
+
+\subsection*{6. Key Points}
+
+\begin{itemize}
+    \item Use \textbf{List} if order and duplicates matter.
+    \item Use \textbf{Set} if uniqueness matters, order is secondary.
+    \item Use \textbf{Map} for unique-keyed associations (lookup tables/dictionaries).
+    \item The Collections API offers rich utilities and algorithms (sorting, searching, etc.).
+\end{itemize}
+
+
+\section*{Common Methods of List, Set, and Map Interfaces in Java}
+
+\subsection*{1. List Interface Methods}
+
+\texttt{List} is an ordered collection that allows duplicate elements and provides methods to manipulate elements by index.
+
+\begin{longtable}{|p{4.5cm}|p{8.5cm}|}
+\hline
+\textbf{Method} & \textbf{Description} \\
+\hline
+\texttt{add(E e)} & Appends the specified element to the end of the list. \\
+\texttt{add(int index, E element)} & Inserts the element at the specified position. \\
+\texttt{addAll(Collection)} & Appends all elements from the collection. \\
+\texttt{clear()} & Removes all elements from the list. \\
+\texttt{contains(Object o)} & Returns \texttt{true} if the list contains the specified element. \\
+\texttt{containsAll(Collection)} & Returns \texttt{true} if list contains all elements of the specified collection. \\
+\texttt{equals(Object o)} & Compares the list with another object. \\
+\texttt{get(int index)} & Returns element at the specified position. \\
+\texttt{indexOf(Object o)} & Returns the index of the first occurrence of the element. \\
+\texttt{lastIndexOf(Object o)} & Returns the index of the last occurrence. \\
+\texttt{isEmpty()} & Returns \texttt{true} if the list contains no elements. \\
+\texttt{iterator()} & Returns an iterator over the elements. \\
+\texttt{listIterator()} & Returns a list iterator over the elements. \\
+\texttt{remove(int index)} & Removes the element at the specified index. \\
+\texttt{remove(Object o)} & Removes the first occurrence of the specified element. \\
+\texttt{removeAll(Collection)} & Removes all elements in the specified collection. \\
+\texttt{retainAll(Collection)} & Retains only the elements in this list that are in the specified collection. \\
+\texttt{set(int index, E element)} & Replaces the element at specified position. \\
+\texttt{size()} & Returns the number of elements. \\
+\texttt{toArray()} & Returns an array containing all elements. \\
+\texttt{toString()} & Returns string representation of the list. \\
+\hline
+\end{longtable}
+
+\subsection*{2. Set Interface Methods}
+
+\texttt{Set} is a collection that does not allow duplicate elements.
+
+\begin{longtable}{|p{4.5cm}|p{8.5cm}|}
+\hline
+\textbf{Method} & \textbf{Description} \\
+\hline
+\texttt{add(E e)} & Adds the specified element to the set if it's not already present. \\
+\texttt{addAll(Collection)} & Adds all elements from the specified collection. \\
+\texttt{clear()} & Removes all elements from the set. \\
+\texttt{contains(Object o)} & Returns \texttt{true} if the set contains the element. \\
+\texttt{containsAll(Collection)} & Returns \texttt{true} if the set contains all specified elements. \\
+\texttt{equals(Object o)} & Compares the set with another object. \\
+\texttt{isEmpty()} & Returns \texttt{true} if the set contains no elements. \\
+\texttt{iterator()} & Returns an iterator over the elements. \\
+\texttt{remove(Object o)} & Removes the specified element. \\
+\texttt{removeAll(Collection)} & Removes all specified elements. \\
+\texttt{retainAll(Collection)} & Retains only the common elements. \\
+\texttt{size()} & Returns the number of elements in the set. \\
+\texttt{toArray()} & Returns an array with all elements. \\
+\texttt{toString()} & Returns a string representation. \\
+\hline
+\end{longtable}
+
+\subsection*{3. Map Interface Methods}
+
+\texttt{Map} stores data in key-value pairs; keys are unique, values can be duplicated.
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Method} & \textbf{Description} \\
+\hline
+\texttt{put(K key, V value)} & Inserts or replaces the specified key-value pair. \\
+\texttt{putAll(Map)} & Copies all entries from another map. \\
+\texttt{putIfAbsent(K key, V value)} & Inserts key-value if key is not already present. \\
+\texttt{get(Object key)} & Returns value for the specified key, or \texttt{null} if not found. \\
+\texttt{getOrDefault(K key, V default)} & Returns value if key exists, else default value. \\
+\texttt{containsKey(Object key)} & Returns \texttt{true} if the map contains the key. \\
+\texttt{containsValue(Object val)} & Returns \texttt{true} if map contains the value. \\
+\texttt{remove(Object key)} & Removes the mapping for the specified key. \\
+\texttt{remove(Object key, Object value)} & Removes entry only if it maps to specified value. \\
+\texttt{replace(K key, V newValue)} & Replaces value for key. \\
+\texttt{replace(K key, V oldV, V newV)} & Replaces value only if currently mapped to oldV. \\
+\texttt{size()} & Returns number of key-value mappings. \\
+\texttt{isEmpty()} & Checks if map is empty. \\
+\texttt{clear()} & Removes all mappings. \\
+\texttt{keySet()} & Returns set of all keys. \\
+\texttt{values()} & Returns collection of all values. \\
+\texttt{entrySet()} & Returns set of Map.Entry objects (key-value pairs). \\
+\texttt{equals(Object o)} & Compares map with another object. \\
+\texttt{hashCode()} & Returns hash code for the map. \\
+\hline
+\end{longtable}
+
+\subsection*{4. Quick Comparison}
+
+\begin{longtable}{|p{3.5cm}|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Feature} & \textbf{List} & \textbf{Set} & \textbf{Map} \\
+\hline
+Duplicates allowed? & Yes & No & Keys: No, Values: Yes \\
+\hline
+Ordering? & Yes (index-based) & No (except \texttt{LinkedHashSet}, \texttt{TreeSet}) & Depends on implementation \\
+\hline
+Access Mode & Index-based & Element-based & Key-value based \\
+\hline
+Popular Implementations & \texttt{ArrayList}, \texttt{LinkedList} & \texttt{HashSet}, \texttt{TreeSet} & \texttt{HashMap}, \texttt{TreeMap} \\
+\hline
+\end{longtable}
+
+
+\section*{TreeMap in Java}
+
+\subsection*{1. Introduction}
+
+\texttt{TreeMap} is a part of the \texttt{java.util} package and implements the \texttt{Map} interface. Unlike \texttt{HashMap}, a \texttt{TreeMap} stores its key-value pairs in a sorted (ascending) order based on the \texttt{keys}.
+
+\begin{itemize}
+    \item Keys are sorted using their \texttt{natural ordering} (e.g., numeric, alphabetical), or using a \texttt{Comparator}.
+    \item Implements a Red-Black Tree internally.
+    \item Does not allow \texttt{null keys}, but allows multiple \texttt{null values}.
+    \item Slower than \texttt{HashMap} but keeps entries sorted.
+\end{itemize}
+
+\subsection*{2. Declaration and Syntax}
+
+\begin{verbatim}
+import java.util.*;
+
+TreeMap<KeyType, ValueType> map = new TreeMap<>();
+\end{verbatim}
+
+\subsection*{3. Example}
+
+\begin{verbatim}
+import java.util.*;
+
+public class TreeMapExample {
+    public static void main(String[] args) {
+        TreeMap<Integer, String> students = new TreeMap<>();
+
+        students.put(102, "Alice");
+        students.put(101, "Bob");
+        students.put(105, "Charlie");
+
+        for (Map.Entry<Integer, String> entry : students.entrySet()) {
+            System.out.println(entry.getKey() + " => " + entry.getValue());
+        }
+    }
+}
+\end{verbatim}
+
+\textbf{Output:}
+\begin{verbatim}
+101 => Bob
+102 => Alice
+105 => Charlie
+\end{verbatim}
+The entries are sorted by key in ascending order.
+
+\subsection*{4. Key Methods of TreeMap}
+
+\begin{longtable}{|p{4.5cm}|p{9cm}|}
+\hline
+\textbf{Method} & \textbf{Description} \\
+\hline
+\texttt{put(K, V)} & Inserts key-value pair, replaces if key already exists. \\
+\texttt{get(K)} & Retrieves value for given key. \\
+\texttt{remove(K)} & Removes mapping for a given key. \\
+\texttt{containsKey(K)} & Returns \texttt{true} if the map contains the key. \\
+\texttt{containsValue(V)} & Returns \texttt{true} if the map contains the value. \\
+\texttt{firstKey()} & Returns the lowest (first) key. \\
+\texttt{lastKey()} & Returns the highest (last) key. \\
+\texttt{ceilingKey(K)} & Returns the least key greater than or equal to the given key. \\
+\texttt{floorKey(K)} & Returns the greatest key less than or equal to the given key. \\
+\texttt{headMap(K)} & Returns view of the map with keys strictly less than \texttt{K}. \\
+\texttt{tailMap(K)} & Returns view with keys greater than or equal to \texttt{K}. \\
+\texttt{descendingMap()} & Returns map in reverse key order. \\
+\texttt{keySet()} & Returns a \texttt{SortedSet} of keys. \\
+\texttt{entrySet()} & Returns a sorted \texttt{Set} of key-value pairs. \\
+\hline
+\end{longtable}
+
+\subsection*{5. TreeMap vs HashMap}
+
+\begin{longtable}{|p{4.5cm}|p{5.5cm}|p{5.5cm}|}
+\hline
+ & \textbf{TreeMap} & \textbf{HashMap} \\
+\hline
+Ordering & Sorted by keys (natural order or comparator) & No particular order \\
+\hline
+Performance & Slower due to sorting (O(log n)) & Faster (average O(1) for get/put) \\
+\hline
+Null Keys & Not allowed & One null key allowed \\
+\hline
+Use Case & When sorted map is needed & When fast access is needed \\
+\hline
+\end{longtable}
+
+\subsection*{6. Summary}
+
+\begin{itemize}
+    \item TreeMap is a Red-Black tree-based implementation of the SortedMap interface.
+    \item It maintains a sorted order of keys and provides navigation methods like \texttt{firstKey()}, \texttt{lastKey()}, \texttt{higherKey()}, etc.
+    \item Ideal when key ordering and range-based access are required.
+\end{itemize}
+
+\section*{Iterators in Java}
+
+\subsection*{1. Introduction}
+
+An \texttt{Iterator} is an object in the \texttt{java.util} package that enables sequential traversal over elements in a collection (like \texttt{ArrayList}, \texttt{HashSet}) in Java. Iterators provide a way to safely read and remove elements during iteration
+
+\subsection*{2. Creating and Using an Iterator}
+
+To obtain an iterator, call the \texttt{iterator()} method of a collection:
+\begin{verbatim}
+import java.util.ArrayList;
+import java.util.Iterator;
+
+ArrayList<String> list = new ArrayList<>();
+list.add("Java");
+list.add("Python");
+
+// Get an iterator for the list
+Iterator<String> it = list.iterator();
+
+// Traverse the elements using the iterator
+while (it.hasNext()) {
+    String lang = it.next();
+    System.out.println(lang);
+}
+\end{verbatim}
+
+\subsection*{3. Common Methods of Iterator}
+\begin{itemize}
+    \item \texttt{hasNext()}~-- Returns \texttt{true} if more elements exist in the collection.
+    \item \texttt{next()}~-- Returns the next element in the collection.
+    \item \texttt{remove()}~-- Removes the last element returned by the iterator.
+\end{itemize}
+
+\subsection*{4. Example: Removing Elements during Iteration}
+
+\begin{verbatim}
+ArrayList<Integer> numbers = new ArrayList<>();
+numbers.add(12);
+numbers.add(7);
+numbers.add(25);
+
+Iterator<Integer> it = numbers.iterator();
+while (it.hasNext()) {
+    Integer n = it.next();
+    if (n < 10) {
+        it.remove();
+    }
+}
+System.out.println(numbers); // Output: [12, 25]
+\end{verbatim}
+
+\textbf{Note:} Only use \texttt{remove()} provided by the iterator, not the collection’s \texttt{remove} method during iteration, to avoid errors.
+
+\subsection*{5. Other Iterators}
+
+\begin{itemize}
+    \item \texttt{ListIterator}~-- Supports bidirectional traversal and element modification (only for Lists).
+    \item \texttt{Enumeration}~-- Legacy interface for collections like \texttt{Vector}.
+\end{itemize}
+
+\subsection*{6. Advantages and Limitations}
+\begin{itemize}
+    \item Provides safe, standard iteration across all collections.
+    \item Allows removal during traversal.
+    \item Only supports forward traversal; for backward traversal, use \texttt{ListIterator}
+\end{itemize}
+
+
+\section*{Generics in Java}
+
+\subsection*{1. Introduction}
+
+\textbf{Generics} enable classes, interfaces, and methods to operate on user-specified types without losing type safety. Generics promote reusability, type-safety, and cleaner code
+
+\subsection*{2. Why Use Generics?}
+\begin{itemize}
+    \item \textbf{Type Safety:} Checks data type errors at compile time.
+    \item \textbf{Code Reusability:} Write code once for any class or interface type.
+    \item \textbf{Elimination of Explicit Casting:} No cast needed when retrieving values.
+\end{itemize}
+
+\subsection*{3. Syntax and Examples}
+
+\textbf{A. Generic Class}
+\begin{verbatim}
+// Define a generic class
+class Box<T> {
+    private T data;
+    public void setData(T data) { this.data = data; }
+    public T getData() { return data; }
+}
+
+Box<Integer> intBox = new Box<>();
+intBox.setData(100);
+
+Box<String> strBox = new Box<>();
+strBox.setData("Java Generics");
+\end{verbatim}
+
+\textbf{B. Generic Method}
+\begin{verbatim}
+public <T> void printArray(T[] array) {
+    for (T t : array) {
+        System.out.println(t);
+    }
+}
+\end{verbatim}
+
+\textbf{C. Generic Interface}
+\begin{verbatim}
+interface Pair<K, V> {
+    public K getKey();
+    public V getValue();
+}
+\end{verbatim}
+
+\textbf{D. Generics with Collections}
+\begin{verbatim}
+ArrayList<String> names = new ArrayList<>();
+names.add("Alice");  // only String allowed
+\end{verbatim}
+
+\subsection*{4. Limitations of Generics}
+\begin{itemize}
+    \item Cannot use primitives directly (\texttt{int}, \texttt{float}); use wrapper classes instead (\texttt{Integer}, \texttt{Float}).
+    \item Type erasure: Generic type info is removed at runtime.
+\end{itemize}
+
+\subsection*{5. Wildcards in Generics}
+
+\begin{itemize}
+    \item \texttt{<?>} -- Unknown type
+    \item \texttt{<? extends T>} -- Upper bound wildcard (subtypes of T)
+    \item \texttt{<? super T>} -- Lower bound wildcard (supertypes of T)
+\end{itemize}
+
+\textbf{Example:}
+\begin{verbatim}
+List<? extends Number> list = new ArrayList<Integer>();
+\end{verbatim}
+
+\subsection*{6. Key Points}
+
+\begin{itemize}
+    \item Generics enforce compile-time safety for collections and custom classes.
+    \item Major Java collection classes (\texttt{ArrayList}, \texttt{HashMap}, etc.) are generic.
+    \item Use generics to write robust, flexible, and reusable Java code.
+\end{itemize}
+
+
+\section{Input/Output (I/O) Streams in Java}
+
+\subsection*{1. Introduction to I/O Streams}
+
+I/O streams in Java provide a standard way to read from and write to sources such as files, memory, network sockets, or other devices. Streams are abstractions for data flow and are divided into \texttt{InputStream}/\texttt{Reader} (for reading) and \texttt{OutputStream}/\texttt{Writer} (for writing).
+
+\subsection*{2. File Handling: The File Class}
+
+The \texttt{File} class (in \texttt{java.io}) represents file and directory pathnames in an abstract manner.
+
+\begin{itemize}
+    \item Can create, delete, and inspect properties of files and directories.
+    \item Does \textbf{not} provide methods to read/write file content directly.
+    \item Used with streams or readers/writers for file I/O.
+\end{itemize}
+
+\textbf{Example: Creating and inspecting a file}
+\begin{verbatim}
+import java.io.*;
+File file = new File("example.txt");
+if (file.createNewFile()) {
+    System.out.println("File created");
+} else {
+    System.out.println("File already exists");
+}
+System.out.println("File size: " + file.length());
+System.out.println("Readable? " + file.canRead());
+System.out.println("Writable? " + file.canWrite());
+\end{verbatim}
+
+\subsection*{3. Byte Streams vs Character Streams}
+
+\textbf{Byte Streams} handle raw binary data (8-bit bytes); used for images, audio, etc. Base classes: \texttt{InputStream} and \texttt{OutputStream}.
+
+\textbf{Character Streams} handle text data (16-bit Unicode chars); used for reading/writing text safely. Base classes: \texttt{Reader} and \texttt{Writer}.
+
+\begin{longtable}{|p{4cm}|p{5cm}|p{5cm}|}
+\hline
+ & \textbf{Byte Streams} & \textbf{Character Streams} \\
+\hline
+Base Classes & \texttt{InputStream}, \texttt{OutputStream} & \texttt{Reader}, \texttt{Writer} \\
+\hline
+Unit of Transfer & Byte (8-bit) & Character (16-bit Unicode) \\
+\hline
+For & Binary data (images, etc.) & Text data (files, strings) \\
+\hline
+Examples & \texttt{FileInputStream}, \texttt{BufferedInputStream} & \texttt{FileReader}, \texttt{BufferedReader} \\
+\hline
+\end{longtable}
+
+\subsection*{4. FileInputStream and FileOutputStream (Byte Streams)}
+
+\textbf{FileInputStream}: Reads raw bytes from a file.
+
+\begin{verbatim}
+import java.io.*;
+FileInputStream fis = new FileInputStream("input.bin");
+int b;
+while((b = fis.read()) != -1) {
+    System.out.print((char)b);
+}
+fis.close();
+\end{verbatim}
+
+\textbf{FileOutputStream}: Writes raw bytes to a file.
+
+\begin{verbatim}
+FileOutputStream fos = new FileOutputStream("output.bin");
+String data = "Hello";
+fos.write(data.getBytes());
+fos.close();
+\end{verbatim}
+
+\subsection*{5. FileReader and FileWriter (Character Streams)}
+
+\textbf{FileReader}: Reads characters from a file.
+
+\begin{verbatim}
+import java.io.*;
+FileReader fr = new FileReader("input.txt");
+int c;
+while ((c = fr.read()) != -1) {
+    System.out.print((char)c);
+}
+fr.close();
+\end{verbatim}
+
+\textbf{FileWriter}: Writes characters to a file.
+
+\begin{verbatim}
+FileWriter fw = new FileWriter("output.txt");
+fw.write("Java I/O Example");
+fw.close();
+\end{verbatim}
+
+\subsection*{6. Buffered Streams}
+
+\texttt{BufferedInputStream}/\texttt{BufferedOutputStream} (for bytes), \texttt{BufferedReader}/\texttt{BufferedWriter} (for characters) add buffering, making reads/writes faster by reducing I/O operations.
+
+\textbf{BufferedReader Example}
+\begin{verbatim}
+import java.io.*;
+BufferedReader br = new BufferedReader(
+    new FileReader("input.txt"));
+String line;
+while ((line = br.readLine()) != null) {
+    System.out.println(line);
+}
+br.close();
+\end{verbatim}
+
+\textbf{BufferedWriter Example}
+\begin{verbatim}
+BufferedWriter bw = new BufferedWriter(
+    new FileWriter("output.txt"));
+bw.write("Buffered I/O in Java\n");
+bw.close();
+\end{verbatim}
+
+\subsection*{7. Serialization and Deserialization}
+
+\textbf{Serialization} is the process of converting an object into a byte stream for storage or transmission. \textbf{Deserialization} is restoring this object from a byte stream. Classes must implement \texttt{Serializable}.
+
+\textbf{Serialization Example}
+\begin{verbatim}
+import java.io.*;
+class Student implements Serializable {
+    int id; String name;
+    Student(int i, String n) { id = i; name = n; }
+}
+Student s = new Student(7, "Alice");
+ObjectOutputStream oos = new ObjectOutputStream(
+    new FileOutputStream("student.ser"));
+oos.writeObject(s);
+oos.close();
+\end{verbatim}
+
+\textbf{Deserialization Example}
+\begin{verbatim}
+ObjectInputStream ois = new ObjectInputStream(
+    new FileInputStream("student.ser"));
+Student obj = (Student) ois.readObject();
+System.out.println(obj.id + " " + obj.name);
+ois.close();
+\end{verbatim}
+
+\textbf{Notes/Comparison:}
+\begin{itemize}
+    \item All non-transient and non-static fields are serialized.
+    \item Handle exceptions like \texttt{IOException} and \texttt{ClassNotFoundException}.
+    \item Not all objects are serializable (must implement \texttt{Serializable}).
+\end{itemize}
+
+\subsection*{8. Summary Table: Choosing Streams}
+
+\begin{longtable}{|p{4cm}|p{7cm}|p{7cm}|}
+\hline
+\textbf{Stream Class} & \textbf{Type} & \textbf{Use Case/Notes} \\
+\hline
+FileInputStream / FileOutputStream & Byte & Raw binary file I/O (images, audio, etc.) \\
+\hline
+FileReader / FileWriter & Char & Text file I/O (Unicode-safe) \\
+\hline
+BufferedInputStream / BufferedOutputStream & Byte (buffered) & Efficient, buffered binary file I/O \\
+\hline
+BufferedReader / BufferedWriter & Char (buffered) & Efficient line/text processing from/to files \\
+\hline
+ObjectInputStream / ObjectOutputStream & Object (serialization) & Object storage, transfer over I/O \\
+\hline
+\end{longtable}
+
+
+
+
+\section*{Text Books}
+\begin{enumerate}
+    \item ...
+    \item ...
+    \item ...
+\end{enumerate}
+
+\section*{Reference Books}
+\begin{enumerate}
+    \item ...
+    \item ...
+    \item ...
+\end{enumerate}
+
+\section*{Additional Resources / Useful Links}
+\begin{enumerate}
+    \item ...
+    \item ...
+    \item ...
+\end{enumerate}
+
+\vfill
+\begin{center}
+    \texttt{DBIT/Notes/ODD Sem/AY 2025-26/25DBIT1VAC01 \hfill Tayyabali Sayyad}
+\end{center}
+
+\end{document}

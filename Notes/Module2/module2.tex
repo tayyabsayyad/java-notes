@@ -1,0 +1,1711 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}  % Add to preamble if not already present
+\usepackage{longtable}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Tayyabali Sayyad}
+\lhead{25DBIT1VAC01}
+\cfoot{\thepage}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\title{
+    \vspace{10cm}
+    \Huge Module No 2 : Core Java - Fundamentals \\
+}
+
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\newpage
+
+\section{Module 2: Core Java - Fundamentals}
+\subsubsection*{Java Language Basics}
+\begin{itemize}
+    \item Introduction to Java JVM, JRE, JDK 
+    \item Data Types, Variables, Operators, if-else, switch, loops (for, while, do-while)
+    \item Classes and Objects in Java
+    \item Constructors, this keyword
+    \item Encapsulation: Access Modifiers (public, private, protected, default), Getters and Setters.
+    \item Inheritance: extends keyword, super keyword, Method Overriding.
+    \item Polymorphism: Method Overloading, Dynamic Method Dispatch.
+    \item Abstraction: Abstract Classes and Methods, Interfaces. 
+\end{itemize}
+
+\subsubsection*{Packages and Access Control}
+\begin{itemize}
+    \item Creating and using packages
+    \item Access control with public, private, protected, and default access modifiers
+    \item Importing classes from packages 
+\end{itemize}
+
+
+\subsubsection*{Exception Handling}
+\begin{itemize}
+    \item Types of exceptions: checked and unchecked exceptions
+    \item try-catch blocks, finally block
+    \item throw and throws keywords
+    \item Creating custom exceptions
+\end{itemize}   
+
+\newpage
+
+\section{Java Language Basics}
+
+\begin{itemize}
+    \item Java is a high-level, general-purpose, object-oriented programming language developed by Sun Microsystems in 1995. 
+    \item It was designed by \textbf{James Gosling} and is now owned by Oracle Corporation. 
+    \item Java quickly became one of the most popular programming languages due to its platform independence—meaning you can write code once and run it anywhere (WORA) using the Java Virtual Machine (JVM). 
+    \item Java is widely used for building desktop, web, mobile (especially Android), and enterprise applications. 
+    \item Its syntax is similar to C and C++, but Java removes many complicated and error-prone features of those languages, making it easier for beginners to learn and use.
+\end{itemize}
+
+
+Some of the key uses of Java include:
+\begin{itemize}
+    \item Mobile applications (especially Android apps)
+    \item Desktop applications
+    \item Web applications
+    \item Enterprise systems
+    \item Games
+    \item Embedded systems
+    \item Database connections
+\end{itemize}
+
+\subsection{Key Design Goals of Java}
+ 
+When Java was created, the designers had several important goals in mind:
+
+\begin{itemize}
+    \item Simple, Object-Oriented, and Familiar:Java was intended to be easy to learn and use, with a clear, intuitive syntax similar to C/C++. It avoids complex features like explicit pointers and operator overloading, making programs easier to write and maintain.
+    \item Robust and Secure:Java provides built-in mechanisms to manage memory automatically (garbage collection) and eliminate common programming errors that can lead to system crashes or security vulnerabilities. The language and runtime environment provide strong security features.
+    \item Architecture-Neutral and Portable:Java code is compiled into an intermediate form called bytecode, which can be executed on any system with a compatible JVM, regardless of the underlying hardware or operating system. This ensures maximum portability—the core promise of write once, run anywhere.
+    \item High Performance:Java aimed to be more efficient than traditional interpreted languages. The use of Just-In-Time (JIT) compilers allows Java programs to achieve speeds close to compiled languages like C++
+    \begin{itemize}
+        \item Interpreted: Java bytecode is interpreted (and possibly compiled on the fly), allowing for dynamic loading and updating of classes during runtime
+        \item Threaded: Java supports multithreading, enabling concurrent execution of multiple threads within a program, which is essential for modern applications
+        \item Dynamic: Java is designed to adapt to changing environments and requirements, with features like reflection and dynamic class loading
+    \end{itemize}
+\end{itemize}
+
+\subsection{JVM, JRE, and JDK}
+
+\textbf{JVM (Java Virtual Machine)}
+\begin{itemize}
+\item The JVM is a virtual machine that runs Java bytecode.
+\item Converts Java bytecode into machine code for the host operating system.
+\item Provides platform independence (write once, run anywhere)
+\item Handles memory management, security, garbage collection, and thread management.
+\item Does not include development tools (like compiler, debugger, etc.)
+\end{itemize}
+
+
+\textbf{JRE (Java Runtime Environment)}
+\begin{itemize}
+    \item The JRE is the environment needed to run Java applications.
+    \item Includes the JVM plus necessary libraries and other components required to run Java programs.
+    \item Does not include development tools for creating Java applications.
+    \item Used by end-users who only want to run Java applications, not develop them.
+\end{itemize}
+
+\textbf{JDK (Java Development Kit)}
+\begin{itemize}
+    \item The JDK is a full-featured software development kit for Java.
+    \item Contains the JRE (and thus the JVM), plus development tools (like the Java compiler `javac`, debugger, etc.).
+    \item Used by Java developers to write, compile, and debug Java applications.
+    \item Provides libraries, tools, and documentation for developing Java programs.
+\end{itemize}
+
+
+\begin{figure}[htbp]
+    \centering % Centers the image within the figure environment
+    \includegraphics[width=0.8\textwidth]{JDK-JVM-JRE-Diagram.png} % Adjust width as needed
+    \caption{JDK-JVM-JRE}
+    \label{fig:myimage} % Optional: for referencing the figure in text
+\end{figure}
+
+\subsubsection{Data Types, Variables, and Operators in Java}
+
+Java is a statically-typed language, which means every variable must be declared with a data type.
+
+\subsection*{Primitive Data Types}
+\begin{itemize}
+    \item \textbf{Integer Types}: \texttt{byte} (1 byte), \texttt{short} (2 bytes), \texttt{int} (4 bytes), \texttt{long} (8 bytes)
+    \item \textbf{Floating-Point Types}: \texttt{float} (4 bytes), \texttt{double} (8 bytes)
+    \item \textbf{Character Type}: \texttt{char} (2 bytes, supports Unicode)
+    \item \textbf{Boolean Type}: \texttt{boolean} (true or false)
+\end{itemize}
+
+\subsection*{Non-Primitive (Reference) Types}
+Objects and arrays (e.g., \texttt{String}, arrays, custom classes).
+
+\subsection*{Primitive Data Types Table}
+\begin{longtable}{|l|c|l|l|}
+\hline
+\textbf{Data Type} & \textbf{Size (Bytes)} & \textbf{Range/Values} & \textbf{Example} \\
+\hline
+\texttt{byte} & 1 & -128 to 127 & \texttt{byte b = 10;} \\
+\texttt{short} & 2 & -32,768 to 32,767 & \texttt{short s = 100;} \\
+\texttt{int} & 4 & $-2^{31}$ to $2^{31}-1$ & \texttt{int i = 500;} \\
+\texttt{long} & 8 & $-2^{63}$ to $2^{63}-1$ & \texttt{long l = 900L;} \\
+\texttt{float} & 4 & $\approx 3.4 \times 10^{-38}$ to $3.4 \times 10^{38}$ & \texttt{float f = 6.2f;} \\
+\texttt{double} & 8 & $\approx 1.7 \times 10^{-308}$ to $1.7 \times 10^{308}$ & \texttt{double d = 3.14;} \\
+\texttt{char} & 2 & Unicode characters (0 to 65,535) & \texttt{char c = 'A';} \\
+\texttt{boolean} & 1 bit & true or false & \texttt{boolean flag = true;} \\
+\hline
+\end{longtable}
+
+\section*{2. Variables in Java}
+
+A variable is a container that holds data values during execution. Variables are declared with a specific data type.
+
+\subsection*{Types of Variables}
+\begin{itemize}
+    \item \textbf{Local Variable}: Declared inside a method or block.
+    \item \textbf{Instance Variable}: Declared in a class, outside any method.
+    \item \textbf{Static Variable}: Declared using the \texttt{static} keyword; shared among all class objects.
+\end{itemize}
+
+\textbf{Example:}
+\begin{verbatim}
+int age = 18;         // Local variable
+static int count = 0; // Static variable
+\end{verbatim}
+
+\section*{3. Operators in Java}
+
+Java provides various operators for performing different operations.
+\begin{itemize}
+    \item \textbf{Arithmetic Operators}: Used for mathematical operations.
+    \item \textbf{Assignment Operators}: Used to assign values to variables.
+    \item \textbf{Comparison (Relational) Operators}: Used to compare two values.
+    \item \textbf{Logical Operators}: Used to perform logical operations.
+    \item \textbf{Unary Operators}: Operate on a single operand.
+    \item \textbf{Bitwise Operators}: Perform operations on bits.
+    \item \textbf{Conditional Operator}: Ternary operator for conditional expressions.
+
+\subsection*{Types of Operators}
+\begin{itemize}
+    \item \textbf{Arithmetic Operators}: \texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}, \texttt{\%}
+    \item \textbf{Assignment Operators}: \texttt{=}, \texttt{+=}, \texttt{-=}, etc.
+    \item \textbf{Comparison (Relational) Operators}: \texttt{==}, \texttt{!=}, \texttt{>}, \texttt{<}, \texttt{>=}, \texttt{<=}
+    \item \textbf{Logical Operators}: \texttt{\&\&} (AND), \texttt{||} (OR), \texttt{!} (NOT)
+    \item \textbf{Unary Operators}: \texttt{+}, \texttt{-}, \texttt{++}, \texttt{--}, \texttt{!}
+    \item \textbf{Bitwise Operators}: \texttt{\&}, \texttt{|}, \texttt{\^}, \texttt{\~}, \texttt{<<}, \texttt{>>}, \texttt{>>>}
+    \item \textbf{Conditional Operator}: \texttt{? :}
+\end{itemize}
+
+\subsection*{Example Usage}
+\begin{verbatim}
+int a = 10, b = 5;
+int sum = a + b;           // Addition
+boolean isEqual = (a == b);// Relational
+a++;                       // Increment
+boolean result = (a > b) && (b > 0); // Logical AND
+\end{verbatim}
+
+\subsection*{Summary Table: Operators}
+
+\begin{longtable}{|l|l|l|}
+\hline
+\textbf{Category} & \textbf{Example Operators} & \textbf{Sample Code} \\
+\hline
+Arithmetic & \texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}, \texttt{\%} & \texttt{int s = a + b;} \\
+Assignment & \texttt{=}, \texttt{+=}, \texttt{-=} & \texttt{a += 5;} \\
+Comparison & \texttt{==}, \texttt{!=}, \texttt{<}, \texttt{>} & \texttt{if (a != b) \{ ... \}} \\
+Logical    & \texttt{\&\&}, \texttt{||}, \texttt{!} & \texttt{if (a > b \&\& b > 0)} \\
+Unary      & \texttt{++}, \texttt{--}, \texttt{!} & \texttt{a++; boolean b = !flag;} \\
+Bitwise    & \texttt{\&}, \texttt{|}, \texttt{\^}, \verb|<<|, \verb|>>| & \texttt{a = a << 2;} \\
+Conditional & \texttt{?:} & \texttt{int max = a > b ? a : b;} \\
+\hline
+\end{longtable}
+
+
+\section*{Control Flow Statements in Java}
+
+\subsection*{1. if-else Statement}
+The \texttt{if-else} statement allows conditional execution of code blocks.
+
+\textbf{Syntax:}
+\begin{verbatim}
+if (condition) {
+    // statements if condition is true
+} else {
+    // statements if condition is false
+}
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+int age = 18;
+if (age >= 18) {
+    System.out.println("Adult");
+} else {
+    System.out.println("Minor");
+}
+\end{verbatim}
+
+\subsection*{2. switch Statement}
+The \texttt{switch} statement is used for multi-way branching based on the value of an expression. Each \texttt{case} specifies a possible value.
+
+\textbf{Syntax:}
+\begin{verbatim}
+switch (expression) {
+    case value1:
+        // statements
+        break;
+    case value2:
+        // statements
+        break;
+    // ...
+    default:
+        // statements
+}
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+int day = 2;
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    default:
+        System.out.println("Other day");
+}
+\end{verbatim}
+
+\subsection*{3. Loops in Java}
+
+Loops allow repetitive execution of a block of code.
+
+\subsubsection*{a. for Loop}
+Used when the number of iterations is known.
+
+\textbf{Syntax:}
+\begin{verbatim}
+for (initialization; condition; increment/decrement) {
+    // statements
+}
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+for (int i = 0; i < 5; i++) {
+    System.out.println(i);
+}
+\end{verbatim}
+
+\subsubsection*{b. while Loop}
+Executes as long as the condition is true. The condition is checked before the body.
+
+\textbf{Syntax:}
+\begin{verbatim}
+while (condition) {
+    // statements
+}
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+int i = 0;
+while (i < 5) {
+    System.out.println(i);
+    i++;
+}
+\end{verbatim}
+
+\subsubsection*{c. do-while Loop}
+Similar to \texttt{while}, but the loop body is executed at least once because the condition is checked after the body.
+
+\textbf{Syntax:}
+\begin{verbatim}
+do {
+    // statements
+} while (condition);
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+int i = 0;
+do {
+    System.out.println(i);
+    i++;
+} while (i < 5);
+\end{verbatim}
+
+Here are concise notes on **Classes and Objects in Java**, in a format ready for inclusion in your LaTeX document.
+
+```latex
+\section*{Classes and Objects in Java}
+
+\subsection*{1. Class}
+
+A \textbf{class} in Java is a blueprint or template for creating objects, encapsulating data (fields/attributes) and behaviors (methods) into a single unit. It provides a means to model real-world entities in software.
+
+\begin{itemize}
+    \item A class does not occupy memory by itself—memory is allocated only when objects are created.
+    \item Classes can contain:
+        \begin{itemize}
+            \item \textbf{Fields} (attributes): Variables representing the state of objects.
+            \item \textbf{Methods}: Functions representing the behavior of objects.
+            \item \textbf{Constructors}: Special methods for initializing objects.
+            \item Nested classes, interfaces, etc.
+        \end{itemize}
+    \item Syntax:
+\end{itemize}
+
+\begin{verbatim}
+class ClassName {
+    // fields
+    // methods
+}
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+class Student {
+    int id;
+    String name;
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    void display() {
+        System.out.println(id + " " + name);
+    }
+}
+\end{verbatim}
+
+\subsection*{2. Object}
+
+An \textbf{object} is an instance of a class. It represents a real entity with specific data and behavior
+
+\begin{itemize}
+    \item Objects have:
+        \begin{itemize}
+            \item \textbf{State}: Defined by fields (attributes).
+            \item \textbf{Behavior}: Defined by methods.
+            \item \textbf{Identity}: Each object has a unique identity (reference in memory).
+        \end{itemize}
+    \item Objects are created using the \texttt{new} keyword.
+    \item The syntax for creating an object is:
+\end{itemize}
+
+\begin{verbatim}
+// Creating an object
+ClassName obj = new ClassName(arguments);
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+Student s1 = new Student(10, "Alice");
+s1.display(); // Outputs: 10 Alice
+\end{verbatim}
+
+\subsection*{3. Key Points}
+
+\begin{itemize}
+    \item \textbf{Class}: Blueprint/template—no memory allocated until object is created.
+    \item \textbf{Object}: Real entity—allocated memory, can access class members through the dot (.) operator.
+    \item Multiple objects can be created from a single class.
+    \item Fields and methods belonging to an object are accessed via \texttt{objectName.field} and \texttt{objectName.method()}.
+\end{itemize}
+
+\subsection*{4. Analogy}
+
+Think of a \emph{class} as an architectural blueprint of a house. A house (\emph{object}) is created based on the blueprint (\emph{class}). Many houses (\emph{objects}) can be built using the same blueprint (\emph{class})
+
+
+\section*{Constructors and the \texttt{this} Keyword in Java}
+
+\subsection*{1. Constructors}
+
+A \textbf{constructor} is a special method that is automatically called when an object of a class is created. Its main purpose is to initialize the object.
+
+\begin{itemize}
+    \item Constructors have the same name as the class.
+    \item They do not have a return type—not even \texttt{void}.
+    \item Types of constructors:
+    \begin{enumerate}
+        \item \textbf{Default Constructor}: No parameters.
+        \item \textbf{Parameterized Constructor}: Takes arguments.
+        \item \textbf{Copy Constructor}: (Not built-in like C++, but can be implemented)
+    \end{enumerate}
+    \item If no constructor is defined, Java provides a default one.
+\end{itemize}
+
+\textbf{Example: Default Constructor}
+\begin{verbatim}
+class Student {
+    int id;
+    String name;
+
+    Student() {
+        id = 0;
+        name = "Unknown";
+    }
+
+    void display() {
+        System.out.println(id + " " + name);
+    }
+}
+\end{verbatim}
+
+\textbf{Example: Parameterized Constructor}
+\begin{verbatim}
+class Student {
+    int id;
+    String name;
+
+    Student(int i, String n) {
+        id = i;
+        name = n;
+    }
+
+    void display() {
+        System.out.println(id + " " + name);
+    }
+}
+\end{verbatim}
+
+\subsection*{2. The \texttt{this} Keyword}
+
+The \texttt{this} keyword is a reference to the current object within an instance method or constructor.
+
+\begin{itemize}
+    \item It distinguishes between instance variables and parameters when they have the same name.
+    \item Can be used to:
+    \begin{itemize}
+        \item refer to current class instance variables
+        \item invoke current class methods or constructors
+        \item pass the current object as a parameter
+        \item return the current object
+    \end{itemize}
+\end{itemize}
+
+\textbf{Example: Using \texttt{this} to resolve naming conflicts}
+\begin{verbatim}
+class Student {
+    int id;
+    String name;
+
+    Student(int id, String name) {
+        this.id = id;       // 'this' refers to the instance variable
+        this.name = name;
+    }
+
+    void display() {
+        System.out.println(this.id + " " + this.name);
+    }
+}
+\end{verbatim}
+
+\subsection*{3. Chaining Constructors using \texttt{this()}}
+\texttt{this()} is used to call another constructor in the same class.
+
+\textbf{Example:}
+\begin{verbatim}
+class Student {
+    int id;
+    String name;
+
+    Student() {
+        this(0, "Unnamed");
+    }
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    void display() {
+        System.out.println(id + " " + name);
+    }
+}
+\end{verbatim}
+
+\subsection*{Key Points}
+\begin{itemize}
+    \item \textbf{Constructors} initialize new objects and must match the class name.
+    \item \textbf{\texttt{this}} refers to the current object and disambiguates instance variables from parameters.
+    \item Constructors can be overloaded and called from within one another using \texttt{this()}.
+\end{itemize}
+
+\section*{Encapsulation: Access Modifiers and Getters/Setters in Java}
+
+\subsection*{1. Encapsulation}
+
+\textbf{Encapsulation} is one of the core principles of Object-Oriented Programming (OOP). It means bundling the data (fields) and methods (functions) that operate on the data into a single unit called a class, and restricting direct access to some of the object's components.
+
+\begin{itemize}
+    \item Ensures data is hidden from outside interference and misuse.
+    \item Only exposes necessary functionalities via methods.
+    \item Achieved using \textbf{access modifiers} and methods like \emph{getters} and \emph{setters}.
+\end{itemize}
+
+\subsection*{2. Access Modifiers in Java}
+
+Access modifiers determine the scope or visibility of a class, field, constructor, or method.
+
+\begin{longtable}{|l|l|l|}
+\hline
+\textbf{Modifier} & \textbf{Accessible Within} & \textbf{Keyword} \\
+\hline
+Public    & Any class/package                 & \texttt{public} \\
+Private   & Same class only                   & \texttt{private} \\
+Protected & Same package and subclasses       & \texttt{protected} \\
+Default   & Same package (no keyword)         & (none) \\
+\hline
+\end{longtable}
+
+\begin{itemize}
+    \item \textbf{public}: Accessible from any other class.
+    \item \textbf{private}: Accessible only within the declared class.
+    \item \textbf{protected}: Accessible within the same package and subclasses (even in other packages).
+    \item \textbf{default} (package-private): Accessible only within the same package; omit any keyword.
+\end{itemize}
+
+\textbf{Example:}
+\begin{verbatim}
+public class Student {
+    private int id;             // private: only accessible in this class
+    String name;                // default (package-private)
+    protected String course;    // protected: this package + subclasses
+    public int age;             // public: accessible everywhere
+}
+\end{verbatim}
+
+\subsection*{3. Getters and Setters}
+
+To enforce encapsulation, fields are typically marked \texttt{private}, and access is provided through public methods called \emph{getters} and \emph{setters}.
+
+\begin{itemize}
+    \item \textbf{Getters}: Methods to retrieve field values.
+    \item \textbf{Setters}: Methods to modify field values, often with validation.
+\end{itemize}
+
+\textbf{Example: Getters and Setters}
+\begin{verbatim}
+public class Student {
+    private int id;
+    private String name;
+
+    // Getter for id
+    public int getId() {
+        return id;
+    }
+
+    // Setter for id
+    public void setId(int id) {
+        if (id > 0) {
+            this.id = id;
+        }
+    }
+
+    // Getter for name
+    public String getName() {
+        return name;
+    }
+
+    // Setter for name
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+\end{verbatim}
+
+\subsection*{4. Advantages of Encapsulation}
+
+\begin{itemize}
+    \item Controls how important variables are accessed and modified.
+    \item Improves maintainability and flexibility of code.
+    \item Increases security by hiding internal object details.
+\end{itemize}
+
+\subsection*{Summary}
+\begin{itemize}
+    \item \textbf{Encapsulation} protects data in the class by setting fields as \texttt{private} and providing public \emph{getters} and \emph{setters}.
+    \item \textbf{Access modifiers} regulate field, method, or class visibility.
+    \item Using \texttt{get}/\texttt{set} methods upholds data integrity and security.
+\end{itemize}
+
+\section*{Inheritance in Java: \texttt{extends}, \texttt{super}, and Method Overriding}
+
+\subsection*{1. Inheritance}
+
+\textbf{Inheritance} is one of the pillars of Object Oriented Programming (OOP) that allows one class (subclass/child) to acquire fields and methods of another class (superclass/parent).
+
+\begin{itemize}
+    \item Promotes code reuse, organization, and extensibility.
+    \item The derived class can have its own additional members along with inherited ones.
+    \item Java supports \textbf{single inheritance} (a class can inherit from one parent class directly).
+\end{itemize}
+
+\subsection*{2. The \texttt{extends} Keyword}
+
+The \texttt{extends} keyword is used to declare inheritance between two classes.
+
+\textbf{Syntax:}
+\begin{verbatim}
+class Subclass extends Superclass {
+    // additional fields and methods
+}
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+class Animal {
+    void eat() {
+        System.out.println("Eating...");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Barking...");
+    }
+}
+\end{verbatim}
+
+Here, \texttt{Dog} inherits the \texttt{eat()} method from \texttt{Animal}.
+
+\subsection*{3. The \texttt{super} Keyword}
+
+The \texttt{super} keyword refers to the immediate parent class object and is used to access parent class members.
+
+\begin{itemize}
+    \item To call the parent class method or variable when it is hidden by a subclass.
+    \item To invoke the parent class constructor (\texttt{super()}).
+\end{itemize}
+
+\textbf{Example: Accessing Parent Method}
+\begin{verbatim}
+class Animal {
+    void eat() {
+        System.out.println("Eating...");
+    }
+}
+
+class Dog extends Animal {
+    void eat() {
+        System.out.println("Eating bread...");
+    }
+    void bark() {
+        System.out.println("Barking...");
+    }
+    void work() {
+        super.eat();   // calls Animal's eat()
+        bark();
+    }
+}
+\end{verbatim}
+
+\textbf{Example: Calling Parent Constructor}
+\begin{verbatim}
+class Animal {
+    Animal() {
+        System.out.println("Animal created");
+    }
+}
+
+class Dog extends Animal {
+    Dog() {
+        super(); // optional, calls Animal's constructor
+        System.out.println("Dog created");
+    }
+}
+\end{verbatim}
+
+\subsection*{4. Method Overriding}
+
+\textbf{Method Overriding} allows a subclass to provide its own implementation of a method already defined in its superclass.
+
+\begin{itemize}
+    \item The method must have the same name, return type, and parameters.
+    \item It is used to achieve runtime polymorphism.
+    \item Uses the \texttt{@Override} annotation for clarity (optional but recommended).
+\end{itemize}
+
+\textbf{Example:}
+\begin{verbatim}
+class Animal {
+    void sound() {
+        System.out.println("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+\end{verbatim}
+
+\textbf{Usage:}
+\begin{verbatim}
+Animal a = new Dog();
+a.sound(); // Output: Dog barks
+\end{verbatim}
+
+\subsection*{Key Points}
+\begin{itemize}
+    \item \textbf{Inheritance} allows a class to acquire properties and behaviors of another.
+    \item \texttt{extends} is used to inherit a superclass.
+    \item \texttt{super} gives access to parent class methods, fields, or constructors.
+    \item Method Overriding redefines parent methods in a subclass for polymorphic behavior.
+\end{itemize}
+
+
+\section*{Polymorphism in Java: Method Overloading and Dynamic Method Dispatch}
+
+\subsection*{1. Polymorphism}
+
+\textbf{Polymorphism} means "many forms." In Java, it is a core concept that allows objects to be treated as instances of their parent class rather than their actual class, and enables a single interface to represent different underlying forms (data types). It is categorized into two types:
+\begin{itemize}
+    \item \textbf{Compile-time Polymorphism (Static Binding)}: Achieved by method overloading.
+    \item \textbf{Runtime Polymorphism (Dynamic Binding)}: Achieved by method overriding and dynamic method dispatch.
+\end{itemize}
+
+\subsection*{2. Method Overloading (Compile-Time Polymorphism)}
+
+\textbf{Method Overloading} refers to defining multiple methods in the same class with the same name but different parameter lists (type, number, or both).
+
+\begin{itemize}
+    \item Enables methods to perform similar functionality with different inputs.
+    \item The correct method is determined at compile time.
+\end{itemize}
+
+\textbf{Example:}
+\begin{verbatim}
+class Display {
+    void show(int a) {
+        System.out.println("Argument: " + a);
+    }
+    void show(String s) {
+        System.out.println("Argument: " + s);
+    }
+}
+\end{verbatim}
+
+\textbf{Usage:}
+\begin{verbatim}
+Display d = new Display();
+d.show(5);        // Output: Argument: 5
+d.show("Hello");  // Output: Argument: Hello
+\end{verbatim}
+
+\subsection*{3. Dynamic Method Dispatch (Runtime Polymorphism)}
+
+\textbf{Dynamic Method Dispatch} is a mechanism by which a call to an overridden method is resolved at runtime rather than at compile time. It enables Java to support runtime polymorphism.
+
+\begin{itemize}
+    \item Achieved by reference variables of a superclass referring to subclass objects.
+    \item The decision about which method to call is made dynamically at runtime.
+\end{itemize}
+
+\textbf{Example:}
+\begin{verbatim}
+class Animal {
+    void sound() {
+        System.out.println("Animal sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+class Cat extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Cat meows");
+    }
+}
+\end{verbatim}
+
+\textbf{Usage:}
+\begin{verbatim}
+Animal a;
+a = new Dog();
+a.sound(); // Output: Dog barks
+
+a = new Cat();
+a.sound(); // Output: Cat meows
+\end{verbatim}
+
+\subsection*{4. Key Points}
+
+\begin{itemize}
+    \item \textbf{Polymorphism} allows the same method or behavior to act differently in various scenarios.
+    \item \textbf{Method Overloading}: Methods with same name but different signatures within the same class (resolved at compile time).
+    \item \textbf{Dynamic Method Dispatch}: Overridden methods invoked based on the object's actual runtime class (resolved at runtime).
+\end{itemize}
+
+
+\section*{Abstraction: Abstract Classes, Methods, and Interfaces in Java}
+
+\subsection*{1. Abstraction}
+
+\textbf{Abstraction} is an Object-Oriented Programming (OOP) principle that enables you to hide complex implementation details and show only the necessary features of an object. In Java, abstraction is achieved using abstract classes and interfaces.
+
+\begin{itemize}
+    \item Helps in managing complexity by modeling relevant attributes and actions.
+    \item Promotes reusable, maintainable, and extendable code.
+\end{itemize}
+
+\subsection*{2. Abstract Classes and Methods}
+
+An \textbf{abstract class} is a class that cannot be instantiated directly. It may contain abstract methods (without implementation) as well as regular methods (with implementation).
+
+\begin{itemize}
+    \item Declared using the \texttt{abstract} keyword.
+    \item Can have data members, constructors, regular methods, and abstract methods.
+    \item Abstract methods must be implemented by subclasses.
+\end{itemize}
+
+\textbf{Syntax:}
+\begin{verbatim}
+abstract class Shape {
+    abstract void draw(); // abstract method
+    void info() {
+        System.out.println("Shape information");
+    }
+}
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+abstract class Animal {
+    abstract void sound();
+}
+
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+\end{verbatim}
+
+\subsection*{3. Interfaces}
+
+An \textbf{interface} in Java is a reference type that is similar to a class but can only contain abstract methods (prior to Java 8), static methods, default methods (since Java 8), and constant fields.
+
+\begin{itemize}
+    \item Declared using the \texttt{interface} keyword.
+    \item Cannot contain method implementations (except for static and default methods).
+    \item Fields are implicitly \texttt{public}, \texttt{static}, and \texttt{final}.
+    \item A class implements an interface using the \texttt{implements} keyword.
+    \item Supports multiple inheritance (a class can implement multiple interfaces).
+\end{itemize}
+
+\textbf{Syntax:}
+\begin{verbatim}
+interface Printable {
+    void print();
+}
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+interface Drawable {
+    void draw();
+}
+
+class Circle implements Drawable {
+    public void draw() {
+        System.out.println("Drawing circle");
+    }
+}
+\end{verbatim}
+
+\subsection*{4. Differences: Abstract Classes vs. Interfaces}
+
+\begin{longtable}{|p{4cm}|p{5cm}|p{5cm}|}
+\hline
+ & \textbf{Abstract Class} & \textbf{Interface} \\
+\hline
+Keyword & \texttt{abstract class ClassName} & \texttt{interface InterfaceName} \\
+\hline
+Methods & Can have both abstract and regular (concrete) methods & Abstract methods (Java 7 and below); abstract, default, and static (Java 8+) \\
+\hline
+Fields & Can have instance variables & All fields are implicitly \texttt{public static final} (constants) \\
+\hline
+Inheritance & Only one abstract class can be extended (single inheritance) & Multiple interfaces can be implemented (multiple inheritance) \\
+\hline
+Constructors & Can have constructors & Cannot have constructors \\
+\hline
+Access Modifiers & Can have varied access modifiers & Methods are implicitly \texttt{public} \\
+\hline
+\end{longtable}
+
+\subsection*{5. Key Points}
+
+\begin{itemize}
+    \item \textbf{Abstraction} focuses on exposing only essential features.
+    \item \textbf{Abstract classes} are for base class with partial implementation.
+    \item \textbf{Interfaces} specify a contract of methods to implement; promote multiple inheritance of type.
+    \item Use abstract classes when classes share a strong relationship; use interfaces for unrelated classes that need to implement common methods.
+\end{itemize}
+
+\section{Packages and Access Control}
+
+\section*{Packages in Java: Creating and Using Packages}
+
+\subsection*{1. What is a Package in Java?}
+
+A \textbf{package} in Java is a namespace that organizes related classes and interfaces into a single module.
+
+\begin{itemize}
+    \item Helps avoid naming conflicts by grouping related types under a unique name.
+    \item Provides access protection (default/package-private access).
+    \item Makes it easier to locate and use classes, and manage large projects.
+    \item Java has built-in (\emph{standard}) packages like \texttt{java.util}, \texttt{java.io}, \texttt{java.lang}, etc.
+\end{itemize}
+
+\subsection*{2. Types of Packages}
+
+\begin{itemize}
+    \item \textbf{Built-in Packages}: Provided by Java API, e.g., \texttt{java.util}, \texttt{java.io}.
+    \item \textbf{User-defined Packages}: Created by programmers to organize their classes.
+\end{itemize}
+
+\subsection*{3. Creating a Package}
+
+Use the \texttt{package} keyword at the top of your Java source file, followed by the package name.
+
+\textbf{Syntax:}
+\begin{verbatim}
+package packagename;
+public class ClassName {
+    // Class content
+}
+\end{verbatim}
+
+\textbf{Example: Creating a package}
+\begin{verbatim}
+// File: Student.java
+package college;
+
+public class Student {
+    public void display() {
+        System.out.println("Student class in package college");
+    }
+}
+\end{verbatim}
+
+\begin{itemize}
+    \item Save the file in a folder structure matching the package name (\texttt{college/Student.java}).
+\end{itemize}
+
+\subsection*{4. Using/Accessing a Package}
+
+To use a class from a package, use the \texttt{import} statement.
+
+\textbf{Syntax:}
+\begin{verbatim}
+import packagename.ClassName;
+// OR import all classes
+import packagename.*;
+\end{verbatim}
+
+\textbf{Example: Using a user-defined package}
+\begin{verbatim}
+// File: TestStudent.java
+import college.Student;
+
+public class TestStudent {
+    public static void main(String args[]) {
+        Student s = new Student();
+        s.display();
+    }
+}
+\end{verbatim}
+
+\begin{itemize}
+    \item Compile using: \texttt{javac college/Student.java}
+    \item Then compile and run \texttt{TestStudent.java}
+    \item The JVM needs to find the relevant package folder. Set \texttt{CLASSPATH} appropriately if needed.
+\end{itemize}
+
+\subsection*{5. Advantages of Using Packages}
+
+\begin{itemize}
+    \item **Modularity:** Systematic organization of code.
+    \item **Name protection:** Prevents naming conflicts.
+    \item **Easier maintenance and reuse:** Classes can be grouped for reuse.
+    \item **Access control:** Classes in a package have package-private visibility by default.
+\end{itemize}
+
+\subsection*{Summary}
+\begin{itemize}
+    \item Define packages using \texttt{package} keyword.
+    \item Place source files in directory structure matching package hierarchy.
+    \item Use \texttt{import} to access classes from packages.
+    \item Packages promote code reuse, organization, and access protection.
+\end{itemize}
+
+\section*{Access Control in Java: public, private, protected, and default}
+
+\subsection*{1. Introduction}
+Access control in Java determines the visibility (accessibility) of classes, methods, constructors, and variables in relation to other classes and packages. Java provides four access modifiers to regulate how program components interact and protect encapsulation.
+
+\subsection*{2. Access Modifiers Overview}
+\begin{longtable}{|l|p{6cm}|p{5cm}|}
+\hline
+\textbf{Modifier} & \textbf{Accessible Within} & \textbf{Keyword} \\
+\hline
+\texttt{public} & Any class in any package & \texttt{public} \\
+\texttt{private} & Same class only & \texttt{private} \\
+\texttt{protected} & Same package \textbf{and} subclasses (even in different packages) & \texttt{protected} \\
+\texttt{default} (package-private) & Classes in the same package only (no keyword) & --- \\
+\hline
+\end{longtable}
+
+\subsection*{3. Details of Each Modifier}
+\begin{itemize}
+    \item \textbf{public:}
+        \begin{itemize}
+            \item The member is accessible everywhere—in all classes and all packages.
+        \end{itemize}
+    \item \textbf{private:}
+        \begin{itemize}
+            \item The member is accessible ONLY within the class in which it is defined.
+            \item Not accessible from any other class, not even subclasses.
+        \end{itemize}
+    \item \textbf{protected:}
+        \begin{itemize}
+            \item The member is accessible within the same package and by subclasses (including subclasses outside the package).
+            \item Useful for inheritance.
+        \end{itemize}
+    \item \textbf{default} (no modifier specified):
+        \begin{itemize}
+            \item The member is accessible only within its own package.
+            \item Not accessible from subclasses in other packages.
+        \end{itemize}
+\end{itemize}
+
+\subsection*{4. Example}
+
+\begin{verbatim}
+package example;
+
+public class TestAccess {
+    public int pubVar;        // public variable
+    private int privVar;      // private variable
+    protected int protVar;    // protected variable
+    int defVar;               // default/package-private variable
+
+    public void publicMethod() { ... }
+    private void privateMethod() { ... }
+    protected void protectedMethod() { ... }
+    void defaultMethod() { ... }
+}
+\end{verbatim}
+
+\subsection*{5. Summary Table: Member Accessibility}
+
+\begin{longtable}{|l|c|c|c|c|}
+\hline
+ & \textbf{Same Class} & \textbf{Same Package} & \textbf{Subclass (diff. pkg)} & \textbf{Other Packages} \\
+\hline
+\texttt{public}    & Yes & Yes & Yes & Yes \\
+\texttt{protected} & Yes & Yes & Yes & No \\
+\texttt{default}   & Yes & Yes & No  & No \\
+\texttt{private}   & Yes & No  & No  & No \\
+\hline
+\end{longtable}
+
+\subsection*{6. Key Points}
+
+\begin{itemize}
+    \item Use \texttt{private} for highest confidentiality.
+    \item Prefer \texttt{protected} for inheritance use cases.
+    \item Use \texttt{default} for package-level access.
+    \item Expose only necessary members as \texttt{public}.
+\end{itemize}
+
+\section*{Importing Classes from Packages in Java}
+
+\subsection*{1. Importing a Specific Class}
+
+To use a specific class from a package, use the \texttt{import} statement:
+
+\begin{verbatim}
+import packageName.ClassName;
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+import java.util.Scanner; // imports the Scanner class from java.util package
+
+public class MyClass {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter your name:");
+        String name = sc.nextLine();
+        System.out.println("Hello, " + name);
+    }
+}
+\end{verbatim}
+This allows you to use \texttt{Scanner} directly, without the full package name[1][5][4].
+
+\subsection*{2. Importing All Classes from a Package}
+
+You can import all the classes from a package using the "*" wildcard:
+
+\begin{verbatim}
+import packageName.*;
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+import java.util.*;
+
+public class MyClass {
+    public static void main(String[] args) {
+        Random rand = new Random();
+        System.out.println("Random number: " + rand.nextInt(100));
+    }
+}
+\end{verbatim}
+This makes every class in \texttt{java.util} available, but not those in its sub-packages[1][2][4][5].
+
+\subsection*{3. Fully Qualified Name (Without \texttt{import})}
+
+You can also use the fully qualified class name in your code — no import needed:
+
+\begin{verbatim}
+public class MyClass {
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        // rest of code
+    }
+}
+\end{verbatim}
+This is useful if there are naming conflicts between classes in different packages[3][5].
+
+\subsection*{4. Importing User-Defined (Custom) Packages}
+
+To import a class from a user-defined package, use:
+\begin{verbatim}
+import mypackage.MyClass;
+\end{verbatim}
+or 
+\begin{verbatim}
+import mypackage.*;
+\end{verbatim}
+The package and directory structure must match, and the import statement goes after the \texttt{package} statement (if any) and before the class definition[5][6][4].
+
+\subsection*{5. Key Points}
+
+\begin{itemize}
+    \item Use \texttt{import packageName.ClassName;} to import one class.
+    \item Use \texttt{import packageName.*;} to import all classes from a package.
+    \item Classes from the same package are available without an import statement.
+    \item The import statement only brings classes and interfaces, not sub-packages or methods directly.
+    \item When classes from different packages have the same name, always use their fully qualified names or appropriate import statements to avoid ambiguity[2][3][5].
+\end{itemize}
+
+
+\section{Exception Handling}
+
+\section*{Types of Exceptions in Java: Checked and Unchecked}
+
+\subsection*{1. Introduction to Exceptions}
+
+An \textbf{exception} in Java is an event that disrupts the normal flow of a program’s instructions. They are objects representing errors or unusual conditions that occur during program execution.
+
+\subsection*{2. Checked Exceptions}
+
+\begin{itemize}
+    \item \textbf{Definition:} Exceptions that are checked at \textbf{compile-time} by the compiler.
+    \item Occur due to conditions outside the program’s control (e.g., missing files, network issues).
+    \item The programmer must handle these exceptions using \texttt{try-catch} blocks or declare them with the \texttt{throws} keyword in method signatures.
+    \item All exceptions that are direct subclasses of \texttt{Exception} (excluding \texttt{RuntimeException} and its subclasses) are checked exceptions.
+\end{itemize}
+
+\textbf{Examples of Checked Exceptions:}
+\begin{verbatim}
+import java.io.*;
+
+public class ReadFile {
+    public static void main(String[] args) throws IOException {
+        FileReader fr = new FileReader("input.txt"); // may throw IOException
+        // ...
+    }
+}
+\end{verbatim}
+Common checked exceptions include \texttt{IOException}, \texttt{SQLException}, \texttt{ClassNotFoundException}, etc.
+
+\subsection*{3. Unchecked Exceptions}
+
+\begin{itemize}
+    \item \textbf{Definition:} Exceptions that are \textbf{not checked} at compile time but occur at \textbf{runtime}.
+    \item Result mostly from programming errors (e.g., logic mistakes, improper use of APIs).
+    \item Subclasses of \texttt{RuntimeException} (and \texttt{Error}) are unchecked.
+    \item It is not mandatory to catch or declare unchecked exceptions.
+\end{itemize}
+
+\textbf{Examples of Unchecked Exceptions:}
+\begin{verbatim}
+public class DivideByZero {
+    public static void main(String[] args) {
+        int x = 10 / 0; // Throws ArithmeticException at runtime
+    }
+}
+\end{verbatim}
+Common unchecked exceptions include \texttt{ArithmeticException}, \texttt{NullPointerException}, \texttt{ArrayIndexOutOfBoundsException}, etc.
+
+\subsection*{4. Summary Table: Checked vs Unchecked}
+
+\begin{longtable}{|p{4cm}|p{5cm}|p{5cm}|}
+\hline
+ & \textbf{Checked Exception} & \textbf{Unchecked Exception} \\
+\hline
+Checked by compiler & Yes & No \\
+\hline
+When detected & Compile time & Runtime \\
+\hline
+Superclass & \texttt{Exception} (excluding \texttt{RuntimeException}) & \texttt{RuntimeException}, \texttt{Error} \\
+\hline
+Mandatory to handle/declare & Yes & No \\
+\hline
+Examples & \texttt{IOException}, \texttt{SQLException} & \texttt{NullPointerException}, \texttt{ArithmeticException} \\
+\hline
+\end{longtable}
+
+\subsection*{5. Key Points}
+
+\begin{itemize}
+    \item Use checked exceptions for recoverable conditions (e.g., I/O errors).
+    \item Use unchecked exceptions for programming errors.
+    \item Both types help organize robust error handling and reliable code.
+\end{itemize}
+
+\section*{Types of Exceptions in Java: Checked and Unchecked}
+
+\subsection*{1. Introduction to Exceptions}
+
+An \textbf{exception} in Java is an event that disrupts the normal flow of a program’s instructions. They are objects representing errors or unusual conditions that occur during program execution.
+
+\subsection*{2. Checked Exceptions}
+
+\begin{itemize}
+    \item \textbf{Definition:} Exceptions that are checked at \textbf{compile-time} by the compiler.
+    \item Occur due to conditions outside the program’s control (e.g., missing files, network issues).
+    \item The programmer must handle these exceptions using \texttt{try-catch} blocks or declare them with the \texttt{throws} keyword in method signatures.
+    \item All exceptions that are direct subclasses of \texttt{Exception} (excluding \texttt{RuntimeException} and its subclasses) are checked exceptions.
+\end{itemize}
+
+\textbf{Examples of Checked Exceptions:}
+\begin{verbatim}
+import java.io.*;
+
+public class ReadFile {
+    public static void main(String[] args) throws IOException {
+        FileReader fr = new FileReader("input.txt"); // may throw IOException
+        // ...
+    }
+}
+\end{verbatim}
+Common checked exceptions include \texttt{IOException}, \texttt{SQLException}, \texttt{ClassNotFoundException}, etc.
+
+\subsection*{3. Unchecked Exceptions}
+
+\begin{itemize}
+    \item \textbf{Definition:} Exceptions that are \textbf{not checked} at compile time but occur at \textbf{runtime}.
+    \item Result mostly from programming errors (e.g., logic mistakes, improper use of APIs).
+    \item Subclasses of \texttt{RuntimeException} (and \texttt{Error}) are unchecked.
+    \item It is not mandatory to catch or declare unchecked exceptions.
+\end{itemize}
+
+\textbf{Examples of Unchecked Exceptions:}
+\begin{verbatim}
+public class DivideByZero {
+    public static void main(String[] args) {
+        int x = 10 / 0; // Throws ArithmeticException at runtime
+    }
+}
+\end{verbatim}
+Common unchecked exceptions include \texttt{ArithmeticException}, \texttt{NullPointerException}, \texttt{ArrayIndexOutOfBoundsException}, etc.
+
+\subsection*{4. Summary Table: Checked vs Unchecked}
+
+\begin{longtable}{|p{4cm}|p{5cm}|p{5cm}|}
+\hline
+ & \textbf{Checked Exception} & \textbf{Unchecked Exception} \\
+\hline
+Checked by compiler & Yes & No \\
+\hline
+When detected & Compile time & Runtime \\
+\hline
+Superclass & \texttt{Exception} (excluding \texttt{RuntimeException}) & \texttt{RuntimeException}, \texttt{Error} \\
+\hline
+Mandatory to handle/declare & Yes & No \\
+\hline
+Examples & \texttt{IOException}, \texttt{SQLException} & \texttt{NullPointerException}, \texttt{ArithmeticException} \\
+\hline
+\end{longtable}
+
+\subsection*{5. Key Points}
+
+\begin{itemize}
+    \item Use checked exceptions for recoverable conditions (e.g., I/O errors).
+    \item Use unchecked exceptions for programming errors.
+    \item Both types help organize robust error handling and reliable code.
+\end{itemize}
+
+
+\section*{Exception Handling: \texttt{try-catch} and \texttt{finally} Blocks in Java}
+
+\subsection*{1. Exception Handling Overview}
+
+Java uses a robust exception-handling mechanism to manage runtime errors. The core elements include:
+
+\begin{itemize}
+    \item \texttt{try}: Code block where exceptions may occur.
+    \item \texttt{catch}: Handles the exception types.
+    \item \texttt{finally}: Optional block that executes regardless of exception occurrence.
+    \item \texttt{throw} and \texttt{throws}: For manually throwing and declaring exceptions (discussed earlier).
+\end{itemize}
+
+\subsection*{2. try-catch Block}
+
+The \texttt{try-catch} block is used to catch and handle exceptions during runtime.
+
+\textbf{Syntax:}
+\begin{verbatim}
+try {
+    // code that may throw an exception
+} catch (ExceptionType1 e1) {
+    // handle exception of type ExceptionType1
+} catch (ExceptionType2 e2) {
+    // handle exception of type ExceptionType2
+}
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+public class TryCatchExample {
+    public static void main(String[] args) {
+        try {
+            int result = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero!");
+        }
+    }
+}
+\end{verbatim}
+
+\begin{itemize}
+    \item When an exception occurs in the \texttt{try} block, control transfers to the matching \texttt{catch} block.
+    \item If no exception occurs, the \texttt{catch} blocks are skipped.
+    \item Multiple \texttt{catch} blocks can handle different exception types.
+\end{itemize}
+
+\subsection*{3. The finally Block}
+
+The \texttt{finally} block contains code that is always executed, regardless of whether or not an exception is thrown or caught.
+
+\textbf{Syntax:}
+\begin{verbatim}
+try {
+    // risky code
+} catch (Exception e) {
+    // exception handler
+} finally {
+    // cleanup code (e.g., closing files, releasing resources)
+}
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+public class FinallyExample {
+    public static void main(String[] args) {
+        try {
+            int[] nums = {1, 2, 3};
+            System.out.println(nums[5]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Array index error");
+        } finally {
+            System.out.println("This block always executes");
+        }
+    }
+}
+\end{verbatim}
+
+\begin{itemize}
+    \item Typically used for resource cleanup: closing files, releasing network connections, etc.
+    \item Always executed, even if the \texttt{try} block exits via a \texttt{return} statement or an uncaught exception.
+\end{itemize}
+
+\subsection*{4. Nested try-catch-finally Blocks}
+
+Java allows nesting of \texttt{try-catch} blocks for more precise exception control.
+
+\textbf{Example:}
+\begin{verbatim}
+try {
+    try {
+        int num = 50 / 0;
+    } catch (ArithmeticException e) {
+        System.out.println("Inner catch: " + e);
+    }
+} catch (Exception e) {
+    System.out.println("Outer catch: " + e);
+} finally {
+    System.out.println("Outer finally block");
+}
+\end{verbatim}
+
+\subsection*{5. Key Points}
+
+\begin{itemize}
+    \item Use the \texttt{try} block to wrap code that may cause exceptions.
+    \item \texttt{catch} blocks should handle specific exception types.
+    \item The \texttt{finally} block is always executed and is often used for cleanup tasks.
+    \item You can use multiple \texttt{catch} blocks but only one \texttt{finally} block per \texttt{try}.
+    \item Either \texttt{catch} or \texttt{finally} must be present after a \texttt{try}; both are allowed.
+\end{itemize}
+
+
+\section*{The \texttt{throw} and \texttt{throws} Keywords in Java}
+
+\subsection*{1. Introduction}
+
+Java provides two important keywords to handle exceptions manually:
+
+\begin{itemize}
+    \item \textbf{\texttt{throw}} – used to explicitly throw an exception.
+    \item \textbf{\texttt{throws}} – used to declare exceptions that a method might throw.
+\end{itemize}
+
+These keywords are part of Java’s exception handling mechanism.
+
+\subsection*{2. The \texttt{throw} Keyword}
+
+\textbf{Purpose:} Used to explicitly throw a single exception (either checked or unchecked) from a method or block.
+
+\begin{itemize}
+    \item Syntax: \texttt{throw new ExceptionType("message");}
+    \item Can throw only one exception at a time.
+    \item Usually used inside a method or constructor.
+\end{itemize}
+
+\textbf{Example:}
+\begin{verbatim}
+public class TestThrow {
+    public static void main(String[] args) {
+        int age = 15;
+        if (age < 18) {
+            throw new ArithmeticException("Not eligible to vote");
+        }
+        System.out.println("Eligible to vote");
+    }
+}
+\end{verbatim}
+
+\subsection*{3. The \texttt{throws} Keyword}
+
+\textbf{Purpose:} Used in a method signature to declare that the method might throw one or more exceptions.
+
+\begin{itemize}
+    \item Informs the caller that it must handle or declare the exception.
+    \item Common with checked exceptions.
+    \item Multiple exceptions can be listed, comma-separated.
+\end{itemize}
+
+\textbf{Syntax:}
+\begin{verbatim}
+returnType methodName(parameters) throws ExceptionType1, ExceptionType2 {
+    // method body
+}
+\end{verbatim}
+
+\textbf{Example:}
+\begin{verbatim}
+import java.io.*;
+
+public class TestThrows {
+    public static void readFile() throws IOException {
+        FileReader fr = new FileReader("file.txt");
+        fr.read();
+        fr.close();
+    }
+
+    public static void main(String[] args) {
+        try {
+            readFile();
+        } catch (IOException e) {
+            System.out.println("File not found or I/O error");
+        }
+    }
+}
+\end{verbatim}
+
+\subsection*{4. Differences Between \texttt{throw} and \texttt{throws}}
+
+\begin{longtable}{|p{5cm}|p{5cm}|p{5cm}|}
+\hline
+ & \textbf{\texttt{throw}} & \textbf{\texttt{throws}} \\
+\hline
+Purpose & Used to throw an exception explicitly & Declares that a method might throw exceptions \\
+\hline
+Position & Inside method or block & In method signature \\
+\hline
+Number of exceptions & Can throw only one exception at a time & Can declare multiple exceptions \\
+\hline
+Used for & Throwing an actual object of an exception & Declaring potential exceptions \\
+\hline
+Syntax & \texttt{throw new Exception();} & \texttt{method() throws Exception1, Exception2} \\
+\hline
+Compile-time requirement & Must be a Throwable object & Only required for checked exceptions \\
+\hline
+\end{longtable}
+
+\subsection*{5. Key Points}
+
+\begin{itemize}
+    \item Use \texttt{throw} to manually raise an exception.
+    \item Use \texttt{throws} to delegate exception handling to the caller.
+    \item Checked exceptions must be either caught or declared using \texttt{throws}.
+    \item Both aid in writing clean and manageable exception-handling code.
+\end{itemize}
+
+\section*{Creating Custom Exceptions in Java}
+
+\subsection*{1. Introduction}
+
+Java allows you to define your own exception classes to represent application-specific error conditions. These are called \textbf{custom exceptions} or \textbf{user-defined exceptions}.
+
+\subsection*{2. Why Custom Exceptions?}
+
+\begin{itemize}
+    \item To handle application-specific errors in a clear and descriptive manner.
+    \item To provide informative messages and enable better debugging.
+    \item To encapsulate business logic and enforce constraints distinctly.
+\end{itemize}
+
+\subsection*{3. Steps to Create a Custom Exception}
+
+\begin{enumerate}
+    \item \textbf{Extend the \texttt{Exception} class} for checked exceptions, or \texttt{RuntimeException} for unchecked exceptions.
+    \item \textbf{Define constructors:} Typically include one that accepts an error message (and optionally, a cause).
+    \item (Optional) Add additional methods or fields, if needed.
+\end{enumerate}
+
+\subsection*{4. Example: Checked Custom Exception}
+
+\textbf{Defining a Custom Checked Exception:}
+\begin{verbatim}
+class InvalidAgeException extends Exception {
+    public InvalidAgeException(String message) {
+        super(message);
+    }
+}
+\end{verbatim}
+
+\textbf{Using the Custom Exception:}
+\begin{verbatim}
+public class Voter {
+    static void checkAge(int age) throws InvalidAgeException {
+        if (age < 18)
+            throw new InvalidAgeException("Age must be 18 or above.");
+        System.out.println("Eligible to vote");
+    }
+
+    public static void main(String[] args) {
+        try {
+            checkAge(15);
+        } catch (InvalidAgeException e) {
+            System.out.println("Caught: " + e.getMessage());
+        }
+    }
+}
+\end{verbatim}
+
+\subsection*{5. Example: Unchecked Custom Exception}
+
+\textbf{Defining a Custom Unchecked Exception:}
+\begin{verbatim}
+class NegativeBalanceException extends RuntimeException {
+    public NegativeBalanceException(String message) {
+        super(message);
+    }
+}
+\end{verbatim}
+
+\textbf{Usage:}
+\begin{verbatim}
+void withdraw(double amount) {
+    if (amount < 0)
+        throw new NegativeBalanceException("Amount cannot be negative.");
+    // withdrawal logic...
+}
+\end{verbatim}
+
+\subsection*{6. Enhanced Constructors}
+
+For advanced use, custom exceptions often provide multiple constructors\cite{2}\cite{1}:
+\begin{verbatim}
+public class CustomException extends Exception {
+    public CustomException(String message) {
+        super(message);
+    }
+    public CustomException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}
+\end{verbatim}
+
+\subsection*{7. Key Points}
+
+\begin{itemize}
+    \item Always end custom exception class names with \texttt{Exception} by convention.
+    \item Use checked custom exceptions for recoverable, expected conditions.
+    \item Use unchecked custom exceptions for programming errors or misuses of APIs.
+    \item Throw custom exceptions using the \texttt{throw} statement; declare checked exceptions with \texttt{throws}.
+\end{itemize}
+
+
+\section*{Text Books}
+\begin{enumerate}
+    \item ...
+    \item ...
+    \item ...
+\end{enumerate}
+
+\section*{Reference Books}
+\begin{enumerate}
+    \item ...
+    \item ...
+    \item ...
+\end{enumerate}
+
+
+\vfill
+\begin{center}
+    \texttt{DBIT/Notes/ODD Sem/AY 2025-26/25DBIT1VAC01 \hfill Tayyabali Sayyad}
+\end{center}
+
+\end{document}

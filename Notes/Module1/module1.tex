@@ -1,0 +1,482 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}  % Add to preamble if not already present
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Tayyabali Sayyad}
+\lhead{25DBIT1VAC01}
+\cfoot{\thepage}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\title{
+    \vspace{10cm}
+    \Huge Module No 1 : Introduction to Full Stack Development \\
+}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\newpage
+
+\section*{Module 1: Introduction to Full Stack Development}
+
+\subsection*{1.1 Overview of Full-Stack Development}
+Definition of Full Stack Development, Components of Full Stack: Frontend, Backend, Database, DevOps, Full Stack Developer Roles \& Skills
+
+\subsection*{1.2 Technology Stack Overview}
+Frontend: HTML, CSS, JavaScript, React.js
+
+\subsection*{1.3 Backend Technologies}
+Spring Boot (Java), Express.js (Node), Django (Python), Laravel (PHP)\\
+Database: MySQL/MariaDB, PostgreSQL
+
+\subsection*{1.4 Tools}
+Version Control using Git, Docker, Postman\\
+Authentication: JWT, OAuth2, Passport.js, Firebase Auth\\
+CI/CD Tools
+
+\subsection*{1.5 Real-World Applications of Full Stack Development}
+Full stack development is widely used in various industries to create dynamic and responsive web applications.
+
+
+\newpage
+\section{Definition of Full-Stack Development}
+\textbf{Full-stack development} refers to the process of developing both the front-end (client side) and back-end (server side) portions of a web application. A full-stack developer is capable of working on databases, servers, systems engineering, and clients, and can manage the entire flow of an application from idea to deployment.
+
+\section{Components of Full Stack}
+
+\subsection{Frontend}
+The \textbf{frontend} is the visible part of the application with which users interact. It focuses on user experience and UI/UX.
+\begin{itemize}
+  \item \textbf{Technologies:} HTML, CSS, JavaScript, frameworks like React, Angular, or Vue.js.
+  \item \textbf{Responsibilities:} Designing layouts, building interactive features, ensuring responsiveness.
+\end{itemize}
+
+\subsection{Backend}
+The \textbf{backend} is the server side of the application. It handles business logic, database operations, authentication, and application architecture.
+\begin{itemize}
+  \item \textbf{Technologies:} Node.js, Python (Django/Flask), Ruby on Rails, Java (Spring Boot), PHP.
+  \item \textbf{Responsibilities:} Creating APIs, handling requests, managing data, ensuring security and scalability.
+\end{itemize}
+
+\subsection{Database}
+The \textbf{database} is responsible for storing and managing data used by the application.
+\begin{itemize}
+  \item \textbf{Types:} Relational (MySQL, PostgreSQL), NoSQL (MongoDB, Cassandra).
+  \item \textbf{Responsibilities:} Data storage, data retrieval, data integrity, and optimization.
+\end{itemize}
+
+\subsection{DevOps}
+\textbf{DevOps} bridges development and operations to ensure smooth delivery, deployment, and scaling.
+\begin{itemize}
+  \item \textbf{Tools:} Docker, Kubernetes, AWS/GCP/Azure, Jenkins, GitLab CI/CD.
+  \item \textbf{Responsibilities:} Automation, continuous integration, deployment, monitoring, infrastructure management.
+\end{itemize}
+
+\section{Full Stack Developer Roles \& Skills}
+A \textbf{full-stack developer} is proficient in all layers of development, allowing them to contribute across the technology stack.
+
+\subsection{Roles}
+\begin{itemize}
+  \item Design and implement front-end and back-end architectures
+  \item Build and consume APIs
+  \item Integrate databases and optimize queries
+  \item Manage deployment and server infrastructure
+  \item Collaborate with design/product/operations teams
+\end{itemize}
+
+\subsection{Essential Skills}
+\begin{itemize}
+  \item Proficiency in frontend and backend languages and frameworks
+  \item Understanding of database design and management
+  \item Familiarity with version control systems (e.g., Git)
+  \item Knowledge of DevOps tools and practices
+  \item Problem-solving and debugging abilities
+  \item Communication and collaboration skills
+\end{itemize}
+
+
+\section{Frontend: HTML, CSS, JavaScript, React.js}
+
+The \textbf{frontend} is the part of web development that directly interacts with users and determines the visual structure, content, and interactivity of web pages.
+
+\subsection{HTML (HyperText Markup Language)}
+\begin{itemize}
+  \item Standard markup language for creating web pages.
+  \item Defines the structure and layout of web content using elements like headings, paragraphs, links, and images.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering % Centers the image within the figure environment
+    \includegraphics[width=0.8\textwidth]{Web.png} % Adjust width as needed
+    \caption{Web Backend Architecture}
+    \label{fig:myimage} % Optional: for referencing the figure in text
+\end{figure}
+
+\subsection{CSS (Cascading Style Sheets)}
+\begin{itemize}
+  \item Used to control the presentation, formatting, and layout of HTML content.
+  \item Enables responsive design, allowing web pages to adapt to different devices and screen sizes.
+  \item Supports styles such as colors, fonts, spacing, and animations.
+\end{itemize}
+
+\subsection{JavaScript}
+\begin{itemize}
+  \item The primary programming language for adding interactivity to web pages.
+  \item Enables dynamic content, user input validation, animations, and asynchronous operations (AJAX).
+  \item Supported by all modern browsers, allowing for real-time updates without page reloads.
+\end{itemize}
+
+\subsection{React.js}
+\begin{itemize}
+  \item A popular open-source JavaScript library developed by Facebook for building user interfaces, especially single-page applications (SPAs).
+  \item Enables creation of reusable UI components and efficient rendering with a virtual DOM.
+  \item Facilitates development of fast, scalable, and maintainable frontend applications.
+\end{itemize}
+
+\section{Backend Frameworks}
+
+\subsection{Spring Boot (Java)}
+\begin{itemize}
+  \item An open-source Java framework that simplifies the development and deployment of production-ready applications by auto-configuring Spring projects and providing embedded servers.
+  \item Supports rapid development of web apps and microservices with minimal configuration.
+  \item Features include embedded Tomcat server, opinionated starter dependencies, and production-ready tools like health checks and externalized configuration.
+\end{itemize}
+
+\subsection{Express.js (Node)}
+\begin{itemize}
+  \item A minimal, flexible, and fast web application framework for Node.js, designed to build single-page, multi-page, and hybrid web applications as well as RESTful APIs.
+  \item Simplifies routing, middleware, templating, and integrates easily with databases.
+  \item Known for being unopinionated and fast, enabling developers to structure applications as needed.
+\end{itemize}
+
+\subsection{Django (Python)}
+\begin{itemize}
+  \item A high-level Python web framework that encourages rapid development and clean, pragmatic design.
+  \item Follows the Model-View-Template (MVT) architecture and emphasizes reusability through the DRY (Don't Repeat Yourself) principle.
+  \item Includes built-in components for authentication, database connections, admin interface, and CRUD operations.
+\end{itemize}
+
+\subsection{Laravel (PHP)}
+\begin{itemize}
+  \item An open-source PHP framework following the Model-View-Controller (MVC) pattern.
+  \item Features include built-in authentication, ORM (Eloquent), database migrations, robust routing, middleware, CSRF protection, and a modular architecture.
+  \item Designed for rapid web app development with an expressive syntax and comprehensive toolkit.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering % Centers the image within the figure environment
+    \includegraphics[width=0.8\textwidth]{Web.png} % Adjust width as needed
+    \caption{Web Backend Architecture}
+    \label{fig:myimage} % Optional: for referencing the figure in text
+\end{figure}
+
+\section{Relational Databases}
+
+\subsection{MySQL and MariaDB}
+\begin{itemize}
+  \item Both are widely-used open-source relational database management systems (RDBMS).
+  \item \textbf{MySQL} is known for its stability, ease of use, and wide community support. Used commonly in web applications and supports multiple storage engines, robust ACID compliance, and master-slave replication.
+  \item \textbf{MariaDB} is a community-driven fork of MySQL, created after Oracle’s acquisition of MySQL. Maintains compatibility with MySQL while introducing improvements in performance, storage engines (including Aria and ColumnStore), advanced JSON functions, and high-availability features such as Galera Cluster.
+\end{itemize}
+
+\subsection{PostgreSQL}
+\begin{itemize}
+  \item A powerful, open-source object-relational database system emphasizing extensibility and SQL compliance.
+  \item Known for advanced features like support for complex queries, ACID compliance, stored procedures, triggers, and advanced indexing.
+  \item Extensible via custom data types, functions, and supports a strong ecosystem for GIS, time-series, and analytics workloads.
+\end{itemize}
+
+\section{Version Control and Key Development Tools}
+
+\subsection{Version Control using Git}
+\begin{itemize}
+  \item \textbf{Git} is the most widely used distributed version control system (VCS) in software development.
+  \item Tracks changes to source code, allowing multiple developers to collaborate efficiently.
+  \item Enables viewing project history, reverting to previous versions, and managing parallel development through branching and merging.
+  \item Basic workflow involves \emph{staging}, \emph{committing}, \emph{pushing}, and \emph{pulling} changes.
+  \item Facilitates traceability—who changed what, when, and why—which helps in debugging, teamwork, and release management
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering % Centers the image within the figure environment
+    \includegraphics[width=0.8\textwidth]{git.png} % Adjust width as needed
+    \caption{Version Control with Git}
+    \label{fig:myimage} % Optional: for referencing the figure in text
+\end{figure}
+
+\subsection{Docker}
+\begin{itemize}
+  \item \textbf{Docker} is an open-source platform for automating the deployment, scaling, and management of applications using containerization.
+  \item Applications and their dependencies are packaged into lightweight, portable containers.
+  \item Containers run in isolation, ensuring consistency across development, testing, and production environments.
+  \item Supports rapid, repeatable deployments and simplifies managing dependencies and infrastructure.
+\end{itemize}
+
+
+\subsection{Postman}
+\begin{itemize}
+  \item \textbf{Postman} is a comprehensive tool for API development, enabling building, testing, documentation, and sharing of APIs.
+  \item Supports a wide range of HTTP request methods and flexible request bodies.
+  \item Collections and environments help organize tests and automate workflows.
+  \item Simplifies API authentication, testing, and documentation; widely used by developers to ensure API reliability and efficiency.
+\end{itemize}
+
+\section{Authentication: JWT (JSON Web Token)}
+
+\subsection{Overview}
+\textbf{JWT (JSON Web Token)} is a widely used open standard (RFC 7519) for securely transmitting information between parties as a JSON object. It is popular in authentication and authorization processes for web and API development.
+
+\subsection{Structure}
+A JWT consists of three parts, separated by periods (.)
+\begin{itemize}
+  \item \textbf{Header:} Specifies the type of token (JWT) and the cryptographic algorithm used for signing, e.g., HS256 (HMAC SHA-256) or RS256 (RSA).
+  \item \textbf{Payload:} Contains claims—statements about the user and additional data (e.g., userID, roles, expiry time).
+  \item \textbf{Signature:} Created by signing the encoded header and payload with a secret key or private key; ensures authenticity and integrity.
+\end{itemize}
+
+\subsection{Authentication Workflow}
+\begin{enumerate}
+  \item The user sends login credentials to the server.
+  \item The server validates credentials. If valid, it generates a JWT containing user information and signs it with a secret/private key.
+  \item The server sends the JWT back to the client, which stores it (typically in local storage or cookies).
+  \item For protected API requests, the client includes the JWT in the \texttt{Authorization} header as a Bearer token.
+  \item The server verifies the JWT signature and (if valid and not expired) grants access to the requested resources.
+\end{enumerate}
+
+\subsection{Advantages}
+\begin{itemize}
+  \item \textbf{Stateless:} No need to store session data on the server; all required info is self-contained in the token.
+  \item \textbf{Portable:} Small, URL-safe, and language-independent, easily transmitted in HTTP headers.
+  \item \textbf{Secure:} Signed (or optionally encrypted), making it tamper-proof and protected against unauthorized changes.
+  \item \textbf{Flexible:} Supports single sign-on (SSO), cross-domain authentication, and microservices architectures.
+\end{itemize}
+
+\subsection{Example JWT Components}
+\begin{verbatim}
+Header:
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+
+Payload:
+{
+  "userId": 123,
+  "role": "admin",
+  "exp": 1672531199
+}
+\end{verbatim}
+
+\subsection{Best Practices}
+\begin{itemize}
+  \item Never store sensitive data in the payload; JWTs are only base64 encoded, not encrypted.
+  \item Always use HTTPS to transmit tokens.
+  \item Use short expiration times and implement token refresh (using refresh tokens).
+  \item Validate the token signature and all relevant claims (issuer, audience, expiry) on the server.
+  \item Store JWTs securely—prefer HttpOnly cookies over local storage to prevent XSS attacks.
+\end{itemize}
+\section{Authentication: OAuth 2.0}
+
+\subsection{Overview}
+\textbf{OAuth 2.0} is an open-standard authorization framework that allows applications to gain limited access to user resources on another service (such as Google, Facebook, or APIs) without exposing the user's credentials. OAuth 2.0 is primarily used for authorization, not direct authentication. It enables applications to interact securely with APIs and user accounts while maintaining user privacy and security.
+
+\subsection{Key Roles}
+\begin{itemize}
+  \item \textbf{Resource Owner}: The user who authorizes an application to access their account.
+  \item \textbf{Client}: The application that requests access to protected resources on behalf of the user.
+  \item \textbf{Resource Server}: The server hosting the protected resources (e.g., user data).
+  \item \textbf{Authorization Server}: Issues access tokens to the client after successfully authenticating the resource owner and obtaining authorization.
+\end{itemize}
+
+\subsection{How OAuth 2.0 Works (Authorization Code Flow)}
+\begin{enumerate}
+  \item The client redirects the user to the authorization server to request authorization.
+  \item The user authenticates and consents to the requested scopes (permissions).
+  \item The authorization server redirects the user back to the client with an authorization code.
+  \item The client exchanges this authorization code for an access token from the authorization server.
+  \item The client uses the access token to access protected resources from the resource server.
+\end{enumerate}
+
+\subsection{Token Types}
+\begin{itemize}
+  \item \textbf{Access Token}: Short-lived credential used by the client to access protected resources.
+  \item \textbf{Refresh Token}: (Optional) Allows the client to obtain new access tokens without user involvement.
+\end{itemize}
+
+\subsection{Advantages}
+\begin{itemize}
+  \item \textbf{Enhanced Security}: Users never share their passwords with third-party applications.
+  \item \textbf{User Control}: Users can granularly approve and revoke access to their data.
+  \item \textbf{Scalability \& Flexibility}: Suitable for web, mobile, and desktop apps; supports multiple grant flows and complex scenarios.
+  \item \textbf{Industry Standard}: Widely adopted across platforms and services.
+\end{itemize}
+
+\subsection{Security Best Practices}
+\begin{itemize}
+  \item Use short-lived tokens and implement token rotation for refresh tokens.
+  \item Store tokens securely (never expose them in URLs or client-side code).
+  \item Use HTTPS for all communication and endpoints.
+  \item Validate all token signatures and claims.
+  \item Use Proof Key for Code Exchange (PKCE) in public clients (e.g., mobile or SPA).
+  \item Implement proper scopes and granular permissions.
+  \item Monitor and log token usage and possible abuse attempts.
+  \item Always follow the latest RFC recommendations and security advisories for OAuth 2.0
+\end{itemize}
+
+\subsection{Example Use Case}
+When you use ``Sign in with Google" on a third-party site:
+\begin{enumerate}
+  \item The site redirects you to Google for login.
+  \item You approve which data the site can access.
+  \item The site receives a token allowing it to access only the specified resources, never your actual credentials.
+  \item You can later review or revoke this access anytime in your Google security settings.
+\end{enumerate}
+\section{Authentication: Passport.js}
+
+\subsection{Overview}
+\textbf{Passport.js} is a highly flexible and modular authentication middleware for Node.js and Express-based applications. It supports a vast number of authentication mechanisms, from local username/password to OAuth, OAuth2, JWT, and popular social logins like Google, Facebook, and Twitter
+
+\subsection{Core Concepts}
+\begin{itemize}
+  \item \textbf{Middleware}: Easily integrates into Express applications as middleware to authenticate requests.
+  \item \textbf{Strategies}: Pluggable modules (over 500 available) defining how authentication is performed, e.g., \texttt{passport-local}, \texttt{passport-jwt}, \texttt{passport-google-oauth20}.
+  \item \textbf{Sessions}: Manages authenticated sessions for web apps when configured; supports stateless authentication with tokens.
+\end{itemize}
+
+\subsection{How Passport.js Works}
+\begin{enumerate}
+  \item Register desired strategies by configuring Passport with strategy-specific settings and a verification callback (user validation logic).
+  \item Initialize Passport and session middleware:
+    \begin{verbatim}
+app.use(passport.initialize());
+app.use(passport.session());  % For session management
+    \end{verbatim}
+  \item Use Passport’s \texttt{authenticate} method as Express route middleware:
+    \begin{verbatim}
+app.post('/login', passport.authenticate('local'), function(req, res) {
+  res.redirect('/profile');
+});
+    \end{verbatim}
+  \item Passport attaches the authenticated user to \texttt{req.user}, making it available in your routes and views.
+\end{enumerate}
+
+\subsection{Features}
+\begin{itemize}
+  \item \textbf{Modularity}: Choose and configure only the strategies you need.
+  \item \textbf{Ease of Integration}: Minimal boilerplate code to get started; unobtrusive in existing
+\section{CI/CD Tools}
+
+\subsection{Overview}
+\textbf{CI/CD (Continuous Integration/Continuous Deployment) tools} automate the building, testing, and deployment of software applications. They streamline the development process, support fast feedback, reduce manual errors, and ensure high software delivery quality
+\subsection{Key Features of CI/CD Tools}
+\begin{itemize}
+  \item \textbf{Integration with Version Control Systems}: Automates pipelines on every code commit.
+  \item \textbf{Automated Testing}: Integrates various testing frameworks to run tests after builds.
+  \item \textbf{Pipeline Configuration}: Allows customizable build, test, and deployment workflows.
+  \item \textbf{Real-Time Feedback}: Provides instant notifications for build success or failure.
+  \item \textbf{Support for Containers \& Orchestration}: Integrates seamlessly with Docker, Kubernetes.
+  \item \textbf{Environment Management}: Helps manage configuration across multiple environments.
+  \item \textbf{Rollback Capabilities}: Enables reverting to previous builds upon failures.
+  \item \textbf{Scalability}: Adapts to varying team sizes and codebase complexities.
+  \item \textbf{Security and Compliance}: Offers built-in security scanning and compliance checks.
+  \item \textbf{Reporting and Analytics}: Generates detailed reports for process improvement
+\end{itemize}
+
+\subsection{Popular CI/CD Tools (2025)}
+\begin{itemize}
+  \item \textbf{Jenkins}: Open-source automation server with a vast plugin ecosystem; customizable for any workflow.
+  \item \textbf{GitLab CI/CD}: Integrated with the GitLab platform, provides version control, pipelines, security scanning.
+  \item \textbf{GitHub Actions}: Built-in to GitHub, supports event-based automation, popular for open source and cloud-native development.
+  \item \textbf{CircleCI}: Cloud-based, recognized for speed, Docker support, and parallelism.
+  \item \textbf{Bamboo}: Atlassian’s solution with tight Bitbucket/Jira integration for unified workflows.
+  \item \textbf{TeamCity}: JetBrains’ build management server; advanced customization and comprehensive reporting.
+  \item \textbf{Travis CI}: Hosted CI for GitHub users, automates build and deployment.
+  \item \textbf{AWS CodePipeline/CodeBuild}: Scalable CI/CD services for AWS workloads.
+  \item \textbf{Azure DevOps}: Microsoft’s platform for end-to-end DevOps tooling.
+  \item \textbf{Spinnaker}: Open-source, multi-cloud platform focused on continuous delivery.
+  \item \textbf{Semaphore, Buddy, Buildkite, Codefresh, Argo CD}: Notable for speed, visual workflows, or Kubernetes-centric features.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering % Centers the image within the figure environment
+    \includegraphics[width=0.8\textwidth]{Devops.png} % Adjust width as needed
+    \caption{DevOps Tools}
+    \label{fig:myimage} % Optional: for referencing the figure in text
+\end{figure}
+
+\subsection{Types of CI/CD Tools}
+\begin{itemize}
+  \item \textbf{Continuous Integration}: Jenkins, CircleCI, Travis CI, TeamCity.
+  \item \textbf{Continuous Deployment/Delivery}: Octopus Deploy, Spinnaker, AWS CodePipeline.
+  \item \textbf{Cloud-based Platforms}: GitHub Actions, GitLab CI/CD, Google Cloud Build, Azure Pipelines.
+  \item \textbf{Container \& Orchestration Support}: Kubernetes, Docker, Codefresh, Argo CD.
+  \item \textbf{Security/Compliance}: SonarQube, Fortify, Checkmarx (often as pipeline steps).
+  \item \textbf{Monitoring/Analytics}: Prometheus, Grafana, ELK Stack.
+\end{itemize}
+
+\subsection{Example: Simple Jenkins Pipeline}
+\begin{verbatim}
+pipeline {
+  agent any
+  stages {
+    stage('Build') {
+      steps { sh 'npm run build' }
+    }
+    stage('Test') {
+      steps { sh 'npm test' }
+    }
+    stage('Deploy') {
+      steps { sh './deploy.sh' }
+    }
+  }
+}
+\end{verbatim}
+
+\subsection{Best Practices}
+\begin{itemize}
+  \item Keep pipelines fast and simple for speedy feedback.
+  \item Run automated tests before deployment.
+  \item Integrate security and compliance checks early in the pipeline.
+  \item Use infrastructure as code and version all configuration.
+  \item Set up notifications and rollback on failures.
+\end{itemize}
+
+
+\section*{Additional Resources / Useful Links}
+\begin{enumerate}
+    \item \href{https://www.w3schools.com/html/}{https://www.w3schools.com/html/}
+    \item \href{https://www.w3schools.com/css/}{https://www.w3schools.com/css/}
+    \item \href{https://getbootstrap.com/}{https://getbootstrap.com/}
+    \item \href{https://www.w3schools.com/js/}{https://www.w3schools.com/js/}
+    \item \href{https://react.dev/}{https://react.dev/}
+    \item \href{https://www.w3schools.com/REACT/DEFAULT.ASP}{https://www.w3schools.com/REACT/DEFAULT.ASP}
+    \item \href{https://www.w3schools.com/MySQL/default.asp}{https://www.w3schools.com/MySQL/default.asp}
+    \item \href{https://www.mysql.com/}{https://www.mysql.com/}
+    \item \href{https://git-scm.com/}{https://git-scm.com/}
+    \item \href{https://www.djangoproject.com/}{https://www.djangoproject.com/}
+    \item \href{https://expressjs.com/}{https://expressjs.com/}
+    \item \href{https://www.docker.com/}{https://www.docker.com/}
+    \item \href{https://spring.io/projects/spring-boot}{https://spring.io/projects/spring-boot}
+    \item \href{https://www.postman.com/}{https://www.postman.com/}
+
+
+    
+\end{enumerate}
+
+\vfill
+\begin{center}
+    \texttt{DBIT/Notes/ODD Sem/AY 2025-26/25DBIT1VAC01 \hfill Tayyabali Sayyad}
+\end{center}
+
+\end{itemize}
+\end{document}
